@@ -158,3 +158,19 @@ test('requires slug and filename to match', () => {
   const manual = manualSchema.parse(validManual());
   assert.throws(() => assertManualFilename(manual, 'other-file'), /必须与文件名/);
 });
+
+test('only vehicle manuals require brand and platform', () => {
+  for (const field of ['brand', 'platform']) {
+    const manual = validManual();
+    delete manual[field];
+    assert.equal(manualSchema.safeParse(manual).success, false);
+  }
+
+  for (const contentType of ['setup-guide', 'reference', 'driving-standards']) {
+    const manual = validManual();
+    manual.contentType = contentType;
+    delete manual.brand;
+    delete manual.platform;
+    assert.equal(manualSchema.safeParse(manual).success, true);
+  }
+});

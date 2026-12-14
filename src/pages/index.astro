@@ -4,29 +4,32 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { resolveManualAsset } from '../lib/manual-assets';
+import type { Manual } from '../lib/manual-schema';
 import { getPublishedManuals } from '../lib/manuals';
 
 const manuals = (await getPublishedManuals()).sort((a, b) =>
   a.data.titleZh.localeCompare(b.data.titleZh, 'zh-CN'),
 );
 
-const typeLabels = {
-  'vehicle-manual': '车辆手册',
-  'setup-guide': '设置指南',
-  reference: '参数参考',
-} as const;
+const typeLabels: Record<Manual['contentType'], { zh: string; en: string; short?: string }> = {
+  'vehicle-manual': { zh: '车辆手册', en: 'Vehicle manual', short: 'Manual' },
+  'setup-guide': { zh: '设置指南', en: 'Setup guide', short: 'Setup' },
+  reference: { zh: '参数参考', en: 'Reference', short: 'Ref' },
+  'driving-standards': { zh: '驾驶标准', en: 'Driving standards' },
+};
 
-const unique = (values: string[]) => [...new Set(values)].sort((a, b) => a.localeCompare(b, 'zh-CN'));
+const unique = <T extends string>(values: T[]) => [...new Set(values)].sort((a, b) => a.localeCompare(b, 'zh-CN'));
 const contentTypes = unique(manuals.map((manual) => manual.data.contentType));
-const brands = unique(manuals.map((manual) => manual.data.brand));
+const brands = unique(manuals.map((manual) => manual.data.brand).filter((brand) => brand !== undefined));
 const vehicleClasses = unique(manuals.map((manual) => manual.data.vehicleClass));
 const manualCards = manuals.map((manual) => ({
   manual,
+  label: typeLabels[manual.data.contentType],
   cover: resolveManualAsset(manual.data.cover!, manual.data.slug),
 }));
 ---
 
-<BaseLayout title="RaceDocs - 模拟赛车手册资料库" description="查找中文模拟赛车车辆手册、设置指南与参数参考。" hasEnglish={true}>
+<BaseLayout title="RaceDocs - 模拟赛车手册资料库" description="查找中文模拟赛车车辆手册、驾驶标准、设置指南与参数参考。" hasEnglish={true}>
   <SiteHeader hasEnglish={true} />
 
   <main class="catalog-main">
@@ -51,7 +54,7 @@ const manualCards = manuals.map((manual) => ({
             <span class="language-pair"><span data-lang="zh">内容类型</span><span data-lang="en">Content type</span></span>
             <select data-catalog-filter="type">
               <option value="" data-label-zh="全部类型" data-label-en="All types">全部类型</option>
-              {contentTypes.map((type) => <option value={type} data-label-zh={typeLabels[type]} data-label-en={type === 'vehicle-manual' ? 'Vehicle manual' : type === 'setup-guide' ? 'Setup guide' : 'Reference'}>{typeLabels[type]}</option>)}
+              {contentTypes.map((type) => <option value={type} data-label-zh={typeLabels[type].zh} data-label-en={typeLabels[type].en}>{typeLabels[type].zh}</option>)}
             </select>
           </label>
         )}
@@ -86,11 +89,11 @@ const manualCards = manuals.map((manual) => ({
     >{manuals.length} 本手册</p>
 
     <section class="manual-grid" aria-label="手册列表 / Manual list" data-catalog-grid>
-      {manualCards.map(({ manual: { data }, cover }, index) => (
+      {manualCards.map(({ manual: { data }, label, cover }, index) => (
         <article
           class="manual-card"
           data-catalog-card
-          data-search={`${data.titleZh} ${data.titleEn ?? ''} ${data.brand} ${data.vehicleClass} ${data.platform}`}
+          data-search={[data.titleZh, data.titleEn, data.brand, data.vehicleClass, data.platform].join(' ')}
           data-type={data.contentType}
           data-brand={data.brand}
           data-class={data.vehicleClass}
@@ -122,12 +125,12 @@ const manualCards = manuals.map((manual) => ({
               <div class="manual-card-meta">
                 <div class="manual-card-tags">
                   <span class="card-type-badge">
-                    <span data-lang="zh">{typeLabels[data.contentType]}</span>
-                    <span data-lang="en">{data.contentType === 'vehicle-manual' ? 'Manual' : data.contentType === 'setup-guide' ? 'Setup' : 'Ref'}</span>
+                    <span data-lang="zh">{label.zh}</span>
+                    <span data-lang="en">{label.short ?? label.en}</span>
                   </span>
-                  <span class="card-detail-badge">{data.brand}</span>
+                  {data.brand && <span class="card-detail-badge">{data.brand}</span>}
                   <span class="card-detail-badge">{data.vehicleClass}</span>
-                  <span class="card-detail-badge">{data.platform}</span>
+                  {data.platform && <span class="card-detail-badge">{data.platform}</span>}
                 </div>
               </div>
             </div>

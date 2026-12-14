@@ -1,0 +1,498 @@
+slug: fia-touring-car-driving-standards-2026
+published: true
+titleZh: 2026 FIA 房车驾驶标准指南
+titleEn: 2026 FIA Touring Car Driving Standards Guidelines
+contentType: driving-standards
+vehicleClass: Touring
+discipline: sports-car
+cover: ./assets/fia-touring-car-driving-standards-2026/cover.webp
+source:
+  type: official
+  title: 2026 FIA Touring Car Driving Standards Guidelines
+  revision: V.28.09.2026
+  notice: 原文及图示来自 FIA，中文为非官方译文。判罚以适用的竞赛规则为准。
+sections:
+  - id: introduction
+    level: 2
+    titleZh: "简介"
+    titleEn: "Introduction"
+    bodyZh: |-
+      **FIA 房车驾驶标准指南不属于竞赛规则。**
+
+      赛事干事始终依据竞赛规则作出裁决。在判断违规是否成立时，赛事干事会参考本指南，并借鉴车手顾问的经验。
+    bodyEn: |-
+      The FIA Touring Car Driving Standards Guidelines **are not regulations.**
+
+      At all times, the Stewards will adjudicate based upon the Regulations but will be guided by these guidelines and the experience of their Drivers Advisor in determining whether a breach is proven.
+  - id: context
+    level: 3
+    titleZh: "指南背景"
+    titleEn: "Context of These Guidelines"
+    bodyZh: |-
+      FIA 车手委员会尤其重视让所有组别的车手都遵循与最高级别赛事相同的标准。
+
+      FIA 车手委员会在各项锦标赛中发布驾驶标准指南，旨在促进以下目标的实现：
+
+      - 保障比赛安全
+      - 鼓励激烈而富有竞争性的较量
+      - 保障公平竞争
+      - 维护体育公正
+      - 确保各组别尺度一致
+      - 统一各组别的驾驶标准和赛事指挥工作流程
+    bodyEn: |-
+      A key importance of the FIA Drivers' Commission is the desire to ensure that drivers in all categories are subjected to the same standards as would apply at the highest levels of the sport.
+
+      The core objectives of the FIA Drivers' Commission, in the publication across all championships, of driving standards guidelines is to facilitate and promote:
+
+      - Safe racing
+      - Hard and competitive racing
+      - Fair racing
+      - Sporting justice
+      - Consistency across all categories
+      - Standardization of driving standards and race direction operation across all categories
+  - id: basics
+    level: 2
+    titleZh: "基本原则"
+    titleEn: "Basics"
+    bodyZh: |-
+      - 所有车手和参赛者都有责任始终遵守规则。
+      - 执行规则应当严格、公正。
+    bodyEn: |-
+      - The onus is on all Drivers and Competitors to respect the Rules at all times.
+      - Rules applied firmly/fairly.
+  - id: rationale
+    level: 3
+    titleZh: "判定依据"
+    titleEn: "Rationale"
+    bodyZh: |-
+      如果根据下文案例 A 和 B 的标准认定超车方享有优先权，防守方就有责任避免发生碰撞或将超车方挤出赛道。不过，许多事故需要主观判断，因此应注意以下几点：
+
+      - 无论是被超越的赛车，还是正在超车的赛车，都不可能凭空“消失”。
+      - 车轮抱死或小幅修正方向，并不一定意味着车手失去了对赛车的控制。
+      - 看似短暂失控或车轮抱死，可能是车手试图避免碰撞所致，也可能只是物理规律使然。
+      - 弯心的位置可能因所选行车线或弯道本身的特性而异。
+
+      防守位置时驶离赛道的车手，还应留意“归还持续性优势”一节中的重要说明。
+    bodyEn: |-
+      If it has been established from points A and B below, that an overtaking driver has priority, it is the responsibility of the defending driver to avoid a collision or forcing the overtaking driver off the track. However, many incidents require subjective judgement and therefore the following important caveats apply:
+
+      - A car being overtaken, or performing an overtake, cannot simply “disappear”.
+      - A lock up or small steering correction does not necessarily imply a driver has lost control
+      - An apparent temporary loss of control, or a lock up, may be due to an attempt to avoid a collision, or simply the “laws of physics”.
+      - The apex may vary depending on the racing line taken and/or the nature of the corner itself.
+
+      Attention is also drawn to the important note in “Giving back a lasting advantage”, for defending drivers who leave the track whilst defending a position.
+  - id: terminology
+    level: 3
+    titleZh: "弯道术语"
+    titleEn: "Terminology"
+    bodyZh: |-
+      直道（Straight）→ 接近弯道（Approach）→ 入弯（Entry）→ 弯心（Apex）→ 出弯（Exit）→ 直道（Straight）
+
+      ![右弯各阶段，红点标出弯心，虚线划分各阶段](./assets/fia-touring-car-driving-standards-2026/corner.webp)
+    bodyEn: |-
+      Straight → Approach → Entry → Apex → Exit → Straight
+
+      ![Right-hand corner with dashed lines separating phases and a red dot at the apex](./assets/fia-touring-car-driving-standards-2026/corner.webp)
+  - id: overtaking
+    level: 2
+    titleZh: "超车"
+    titleEn: "Overtaking"
+  - id: inside
+    level: 3
+    titleZh: "案例 A：弯道内侧超车"
+    titleEn: "Case A. Overtaking on the Inside of a Corner"
+    bodyZh: |-
+      从**内侧**超车时，超车方必须满足以下条件，才有权要求对方留出空间：
+
+      1. **在到达弯心之前以及到达弯心时**，超车方的前轴都必须**至少与对方赛车的后视镜齐平**。
+      2. 赛车必须始终完全受控，尤其是从入弯到弯心这段，且车手没有强行晚刹插入内线。
+      3. 赛事干事认为超车方选择了合理的行车线，并且能够在不超出赛道界限的情况下完成超车。
+
+      ![黄车从白车内侧超车，从入弯到出弯的三个阶段](./assets/fia-touring-car-driving-standards-2026/inside.webp)
+    bodyEn: |-
+      To be entitled to be given room when overtaking on the INSIDE, the overtaking car must:
+
+      1. Have its front axle AT LEAST ALONGSIDE THE MIRROR of the other car PRIOR TO AND AT THE APEX
+
+      2. Be driven in a fully controlled manner particularly from entry to apex and not have “dived in”
+
+      3. In the Stewards’ estimation, have taken a reasonable racing line and been able to complete the move whilst remaining within track limits
+
+      ![Yellow car overtaking the white car on the inside in three stages](./assets/fia-touring-car-driving-standards-2026/inside.webp)
+  - id: outside
+    level: 3
+    titleZh: "案例 B：弯道外侧超车"
+    titleEn: "Case B. Overtaking on the Outside of a Corner"
+    bodyZh: |-
+      从外侧超车始终被视为难度更高的动作。
+
+      从**外侧**超车时，超车方必须满足以下条件，才有权要求对方留出空间，包括出弯时的空间：
+
+      1. **到达弯心时**，超车方的前轴必须**领先于对方赛车的前轴**。
+      2. 从入弯、经过弯心直到出弯，赛车都必须处于受控状态。
+      3. 赛车必须能够在赛道界限内通过弯道。
+
+      ![白车从黄车外侧超车，从入弯到出弯的三个阶段](./assets/fia-touring-car-driving-standards-2026/outside.webp)
+
+      **说明**
+
+      在长半径弯道中，只要符合上述第 2 项，赛事干事就会根据每起事件的具体情况作出判断，尤其是在没有明确弯心或存在多个弯心时。
+    bodyEn: |-
+      Overtaking on the outside will always be viewed as a more difficult manoeuvre to accomplish.
+
+      To be entitled to be given room, including at the exit, when overtaking on the OUTSIDE, the overtaking car must:
+
+      1. Have its front axle AHEAD OF THE FRONT AXLE of the other car AT THE APEX
+
+      2. Be driven in a controlled manner from entry, to apex, and to exit
+
+      3. Be able to make the corner within track limits
+
+      ![White car overtaking the yellow car on the outside in three stages](./assets/fia-touring-car-driving-standards-2026/outside.webp)
+
+      **Note:**
+
+      On long radius curves, provided point (2) above is complied with, the Stewards will treat each case on its merits particularly where there is no defined apex or there are multiple apexes.
+  - id: chicanes
+    level: 3
+    titleZh: "案例 C：减速弯与 S 弯"
+    titleEn: "Case C. Chicanes and S-Bends"
+    bodyZh: |-
+      上述内侧和外侧超车指引可分别适用于组合弯中的每一个弯。
+
+      通常会优先考虑组合弯中的第一个弯。不过，在判定谁享有过弯优先权时，赛事干事会综合考虑弯道排列顺序等其他因素。
+    bodyEn: |-
+      The above guides for INSIDE and OUTSIDE may apply for each element of the combination.
+
+      Generally, priority will be given to the first corner element. However other factors such as the sequence of corners will be considered holistically by the Stewards when assessing the right to the corner.
+  - id: assessment
+    level: 3
+    titleZh: "案例 A、B、C 的重要说明"
+    titleEn: "Important Notes for Cases A, B & C"
+    bodyZh: |-
+      比赛是一个动态过程。
+
+      尽管本指南列出了赛车在不同位置应满足的相对位置要求，赛事干事在审查事故时始终会考察事态发展的全过程。
+
+      例如：
+
+      - 双方是如何进入事故局面的？是否有晚刹车、强行插入内线、制动时变线等行为？
+      - 发起动作的时机是否过晚，或对成功的把握是否过于乐观？
+      - 在当时的情况下，车手能合理地看到、知晓或预见什么？
+      - 这一动作能否在赛道界限内完成？
+      - 是否出现转向不足、转向过度或车轮抱死？
+      - 是否尝试避免碰撞？
+      - 是否有一方为了争取优先权而松开制动踏板？
+      - 是否有车手的车辆走位或操控促成了事故？
+      - 弯道特性（如横向坡度、路肩、曲率、弯心）是否促成了事故？
+      - 双方的轮胎、轮胎使用时间和抓地力有何差异？
+    bodyEn: |-
+      Racing is a dynamic process.
+
+      Although these guidelines indicate specific relative positions of the cars at various points, the Stewards will always look at how the situation played out in total when reviewing an incident.
+
+      For example:
+
+      - How did the cars get to the incident? (E.g. late braking, diving in, moving under braking.)
+      - Was the manoeuvre late or “optimistic”?
+      - What could the drivers reasonably see, know, or anticipate?
+      - Do we believe the manoeuvre could be completed on the track?
+      - Was there understeer / oversteer / locking?
+      - Was there an attempt to avoid a collision?
+      - Did either car release the brakes in order to attempt to gain priority?
+      - Did someone position / handle their car in a way that contributed to the incident?
+      - Did the type of corner contribute to the incident? (e.g. camber, kerbs, curve, apexes)
+      - What were the relative tyres / tyre age / grip?
+  - id: track-conduct
+    level: 2
+    titleZh: "赛道行为"
+    titleEn: "On-Track Conduct"
+  - id: track-limits
+    level: 3
+    titleZh: "赛道限制"
+    titleEn: "Track Limits"
+    bodyZh: |-
+      遵守赛道限制对比赛公平和安全都很重要，因此将严格执行《国际运动总则》（ISC）附录 L 第四章第 2 c) 条：
+
+      “车手必须始终在赛道上行驶，无正当理由不得驶离赛道。为免疑义，界定赛道边缘的白线属于赛道的一部分，路肩则不属于赛道。
+
+      就本条而言，路肩位于两条白线之间的部分视为赛道。
+
+      赛车无论因何原因驶离赛道，车手均可重返赛道，但只有在安全且不会获得任何持续性优势的情况下才可这样做。赛车没有任何部分与赛道保持接触时，车手即被判定为驶离赛道。
+
+      如果车手的任何行为导致碎屑被带上赛道，该车手可能会被报告给赛事干事。”
+
+      赛车没有任何部分与赛道保持接触时，车手即被判定为驶离赛道。
+
+      **说明**
+
+      违反赛道限制的处罚办法将在车手会议演示文稿和赛事总监的赛事说明中公布。
+
+      自由练习或排位赛中如有违规，该圈成绩将被取消。如果认定车手可能因此获益，下一圈的成绩也将被取消。
+
+      正赛中，考虑到比赛的动态性，无效圈的成绩将被取消，通常至少累计三次违规记录后才会出示黑白旗或施加处罚。为免疑义，任何无效圈都会被取消成绩并记一次违规，以下情况除外：
+
+      - 车手明显失控后超出赛道界限。
+      - 车手为避免碰撞而超出赛道界限，例如第一圈第一弯的典型事故。
+      - 赛事干事裁定车手被另一辆赛车挤出赛道。
+      - 车手超出赛道界限，并因获得持续性优势或不安全地重返赛道而受到处罚。
+      - 车手在一起事故中超出赛道界限，并因该事故中的其他原因受到处罚，例如引发碰撞。
+      - 在超车过程中，无论超车成功与否，如果车手驶离赛道但明显未获益，赛事干事可酌情决定不记违规。
+
+      是否记一次违规完全由赛事干事裁量。在某些情况下，如果认定赛车无正当理由驶离赛道，且行为有特定目的、出于故意或违反体育精神，赛事干事可直接施加处罚，取代记一次违规。
+    bodyEn: |-
+      It is considered that respecting track limits is important for both racing fairness and safety, thus Article 2 c) Chapter IV Appendix L of ISC will be strictly enforced:
+
+      “Drivers must use the track at all times and may not leave the track without a justifiable reason. For the avoidance of doubt, the white lines defining the track edges are considered to be part of the track but the kerbs are not.
+
+      Any part of a kerb which is contained between the white lines is considered as track for the purpose of this article.
+
+      Should a car leave the track for any reason, the driver may rejoin. However, this may only be done when it is safe to do so and without gaining any lasting advantage. A driver will be judged to have left the track if no part of the car remains in contact with the track.
+
+      A driver may be reported to the Stewards should they perform any act which results in debris being brought onto the track.”
+
+      A driver will be judged to have left the track if no part of the car remains in contact with the track.
+
+      **Note:**
+
+      Penalties for track limits infringements will be published in the Drivers’ Briefing presentation and Race Director Event Notes.
+
+      In the case of an infringement in Free Practices and/or Qualifying, the lap time will be deleted, and the time of the subsequent lap if it is deemed that there could be a benefit.
+
+      For the Race, acknowledging that racing is a dynamic process, invalid lap times will be deleted and at least “three strikes” system shall normally be applied prior to issuance of a Black & White Flag or penalty. For the avoidance of doubt any invalid lap will be deleted and counted as a “strike” with the following exceptions:
+
+      - If a driver exceeds track limits following an obvious loss of control
+      - If a driver exceeds track limits in order to avoid a collision e.g. Typical Lap 1, Turn 1 incident
+      - If a driver has been considered to be “forced off” by another car (in a decision of the stewards)
+      - If a driver exceeds track limits and is penalised for gaining a lasting advantage or unsafe re-join
+      - If a driver exceeds track limits during an incident which is penalised for any other reason, e.g. if a driver exceeds track limits during an incident for which they are penalised for causing a collision
+      - In the context of an overtaking manoeuvre, be that failed or completed, if a driver leaves the track but clearly gains no advantage, the Stewards retain the discretion to determine that no strike will be applied
+
+      It is noted that the imposition of a “strike” remains at the sole discretion of the Stewards and that on some occasions, where it is considered a car has left the track without a justifiable reason for specific, intentional or unsportsmanlike reasons, a penalty rather than a strike may be imposed.
+  - id: impeding
+    level: 3
+    titleZh: "阻挡"
+    titleEn: "Impeding"
+    bodyZh: |-
+      将严格执行《国际运动总则》附录 L 第四章第 2 e) 条：
+
+      “任何时候均不得无故过慢行驶、以难以预料的方式行驶，或以被认为可能危及其他车手的方式行驶。”
+
+      无论赛车位于赛道、维修区入口还是维修区通道，本条均适用。
+    bodyEn: |-
+      As stated in Article 2 e) Chapter IV Appendix L of ISC will be strictly enforced:
+
+      “It is not permitted to drive any car unnecessarily slowly, erratically or in a manner deemed potentially dangerous to other drivers at any time.”
+
+      This will apply whether any such car is being driven on the track, the pit entry or the pit lane.
+  - id: lasting-advantage
+    level: 3
+    titleZh: "归还持续性优势"
+    titleEn: "Giving Back a Lasting Advantage"
+    bodyZh: |-
+      将严格执行《国际运动总则》附录 L 第四章第 2 c) 条规定的程序：
+
+      “赛车无论因何原因驶离赛道，车手均可重返赛道，但只有在安全且不会获得任何持续性优势的情况下才可这样做。”
+
+      赛事总监可全权决定是否给予车手机会，让其归还因驶离赛道而获得的全部优势。
+
+      **说明**
+
+      如果赛车在防守位置时驶离赛道（或切过减速弯），重返赛道后仍保持原位，赛事干事通常会认定该车获得了持续性优势，因此车手通常应让出该位置。车手当时是否在“防守位置”，完全由赛事干事裁定。另见上文“赛道限制”。
+    bodyEn: |-
+      The procedure reported in Article 2 c) Chapter IV Appendix L of ISC will be strictly applied:
+
+      “Should a car leave the track for any reason, the driver may rejoin. However, this may only be done when it is safe to do so and without gaining any lasting advantage.”
+
+      At the absolute discretion of the Race Director a driver may be given the opportunity to give back the whole of any advantage he gained by leaving the track.
+
+      **Note:**
+
+      If, while defending a position, a car leaves the track (or cuts a chicane) and re-joins in the same position, it will generally be considered by the stewards as having gained a lasting advantage and therefore, generally, the position should be conceded. It will be the sole discretion of the Stewards to determine if the driver of a car is “defending a position.” See also point regarding Track Limits above.
+  - id: straight
+    level: 3
+    titleZh: "直道变线"
+    titleEn: "Moving on the Straight"
+    bodyZh: |-
+      附录 L 第四章第 2 b) 条规定：
+
+      “为防守位置而改变行驶方向不得超过一次。车手若先前偏离正常行车线进行防守，随后向正常行车线回归，则在接近弯道时，应在自己的赛车与赛道边缘之间至少留出一个车宽。”
+
+      “但是，严禁采取可能妨碍其他车手的动作，例如故意将另一辆赛车挤出赛道边缘，或以其他异常方式改变行驶方向。任何涉嫌上述违规行为的车手都将被报告给赛事干事。”
+
+      **说明**
+
+      在这种情况下，综合考虑两车相对速度及在赛道上的位置，如果后车处于安全距离以外，前车为摆脱后车跟随尾流而采取的动作可能是可以接受的。
+
+      ![A 车向右防守，B 车靠近右侧赛道边缘，虚影标出变线后的位置](./assets/fia-touring-car-driving-standards-2026/straight.webp)
+    bodyEn: |-
+      Appendix L, Chapter IV, Article 2b states:
+
+      “More than one change of direction to defend a position is not permitted. Any driver moving back towards the racing line, having earlier defended his position off-line, should leave at least one car width between his own car and the edge of the track on the approach to the corner.”
+
+      “However, manoeuvres liable to hinder other drivers, such as deliberate crowding of a car beyond the edge of the track or any other abnormal change of direction, are strictly prohibited. Any driver who appears guilty of any of the above offences will be reported to the Stewards.”
+
+      **Note:**
+
+      In this context, moves intended to break the slipstream of the following car when the following car is a safe distance behind, considering relative speeds and position on the track, may be acceptable.
+
+      ![Car A moves right to defend as B approaches the track edge. Shaded cars show the later positions.](./assets/fia-touring-car-driving-standards-2026/straight.webp)
+  - id: braking
+    level: 3
+    titleZh: "制动时变线"
+    titleEn: "Moving Under Braking"
+    bodyZh: |-
+      防守时，一旦进入减速阶段，防守方除沿正常行车线行驶外，不得改变行驶方向。
+
+      ![红色箭头标出减速后前车 A 不得为防守而改变方向的路线](./assets/fia-touring-car-driving-standards-2026/braking.webp)
+    bodyEn: |-
+      When defending, there must be no change in direction by the defending car, after the deceleration phase has commenced, except to follow the racing line.
+
+      ![Red arrows show changes of direction that defending car A must avoid once deceleration begins](./assets/fia-touring-car-driving-standards-2026/braking.webp)
+  - id: rejoining
+    level: 3
+    titleZh: "重返赛道"
+    titleEn: "Re-Joining the Track"
+    bodyZh: |-
+      不得在缓冲区内维持比赛速度。重返赛道的赛车不得迫使赛道上的其他赛车为避让而改变速度或行车线。
+    bodyEn: |-
+      Maintaining racing speeds in the run-off area is not acceptable. Cars on track must not be forced to change speed or line to avoid a re-joining car.
+  - id: safety-and-flags
+    level: 2
+    titleZh: "安全车与旗语"
+    titleEn: "Safety Car and Flags"
+  - id: safety-car
+    level: 3
+    titleZh: "安全车"
+    titleEn: "Safety Car"
+    bodyZh: |-
+      为降低安全车返回维修区前发生事故的可能性，将按以下规定执行《国际运动总则》附录 H 第 2.10.15 条：
+
+      “为降低安全车返回维修区通道前发生事故的可能性，自安全车熄灯时起，车手必须保持平稳的行驶节奏，不得突然加速、突然制动，或采取其他可能危及其他车手或妨碍比赛重新开始的动作。”
+
+      ![安全车重启时两车与参考线的相对位置，前两例打叉，后两例打勾](./assets/fia-touring-car-driving-standards-2026/restart.webp)
+
+      **说明**
+
+      领跑车手的行为尤其可能对重启程序的安全产生重大影响。领跑车手有权控制节奏并选择开始加速的地点，但仍有责任避免造成《国际运动总则》附录 L 第四章第 2 e) 条所述的潜在危险局面。
+    bodyEn: |-
+      To avoid the likelihood of accidents before the Safety Car returns to the pits, Art 2.10.15 Appendix H of ISC will be enforced as shown below:
+
+      “In order to avoid the likelihood of accidents before the safety car returns to the pit lane, from the point at which the lights on the car are extinguished, drivers must proceed at a pace which involves no erratic acceleration, braking, or any other manoeuvre which is likely to endanger other drivers or impede the restart.”
+
+      ![Four restart positions relative to the line. The first two are marked with crosses and the last two with ticks.](./assets/fia-touring-car-driving-standards-2026/restart.webp)
+
+      **Note:**
+
+      The actions of the lead driver in particular can have a significant impact on the safety of the restart procedure. Although the leading driver has both the right to dictate pace as well as to choose the point at which to accelerate, this does not relieve them of their responsibility to avoid creating a potentially dangerous situation as defined in the Code Appendix L Ch IV 2(e).
+  - id: blue-flags
+    level: 3
+    titleZh: "蓝旗"
+    titleEn: "Blue Flags"
+    bodyZh: |-
+      附录 L 第四章第 2 a) 条规定：
+
+      “赛车单独在赛道上行驶时可使用赛道的全部宽度。但一旦即将套圈的赛车追上来，车手就必须在首次有机会时让速度更快的车手通过。
+
+      如果被追上的车手似乎没有充分利用后视镜，旗语裁判将挥动蓝旗，示意速度更快的车手希望超车。任何看似无视蓝旗的车手都将被报告给赛事干事。”
+
+      **说明**
+
+      收到蓝旗信号后，车手必须在最早有机会时让后车超越。为让超车能在下一段直道完成，执行时会给予一定宽限。
+
+      若未在下一段直道让后车超越，很可能会被认定为违规。以下情况几乎肯定会被认定为违规：
+
+      - 赛车连续经过 8 个信号灯板或裁判站后才完成让车。
+
+      ![后车 B 追上前车 A，红色双向箭头表示赛道全宽](./assets/fia-touring-car-driving-standards-2026/blue.webp)
+    bodyEn: |-
+      Appendix L, Chapter IV, Article 2a states:
+
+      “A car alone on the track may use the full width of the said track, however, as soon as it is caught by a car which is about to lap it the driver must allow the faster driver past at the first possible opportunity.
+
+      If the driver who has been caught does not seem to make full use of the rear-view mirrors, flag marshals will display the waved blue flag to indicate that the faster driver wants to overtake. Any driver who appears to ignore the blue flags will be reported to the Stewards.”
+
+      **Note:**
+
+      Upon receiving a blue flag, the driver must allow the car behind to overtake at the earliest possible opportunity. Some tolerance will be allowed in order to allow the overtake to occur on the next straight section of track.
+
+      Failure to allow the overtake on the next straight section of track will likely be considered a breach. The following situation will almost certainly be considered a breach:
+
+      - If the overtake occurs after the car has passed 8 consecutive light panels or marshal posts
+
+      ![Car B catches car A. A red double-headed arrow spans the track width.](./assets/fia-touring-car-driving-standards-2026/blue.webp)
+  - id: yellow-flags
+    level: 3
+    titleZh: "黄旗与双黄旗"
+    titleEn: "Yellow & Double Yellow Flags"
+    bodyZh: |-
+      遵守黄旗和双黄旗信号对安全至关重要，也关系到比赛公平，因此将严格执行附录 H 第 2.5.5.b 条：
+
+      **A. 挥动单黄旗**
+
+      减速，禁止超车，做好改变行驶方向的准备。赛道旁有危险，或危险已占据部分赛道。车手必须明显减速，即应在该区段提前制动或显著降低车速，或两者兼施。
+
+      **B. 挥动双黄旗**
+
+      大幅减速，禁止超车，做好改变行驶方向或停车的准备。危险已完全或部分阻塞赛道，或有赛道工作人员正在赛道上或赛道旁作业，也可能两种情况同时存在。自由练习和排位赛中，必须能够明显看出车手没有试图做出有竞争力的圈速，即车手应当放弃该圈……
+
+      **说明**
+
+      - 车手有责任证明自己已充分减速，符合规则要求。
+      - 可接受的减速幅度可能因现场状况、接近事故地点时的视野以及通过事故地点时的能见度而异。
+      - 双黄旗下车手必须做好停车准备，因此减速幅度必须明显大于单黄旗下的减速幅度。
+      - 在评估车手是否遵守规则时，赛事干事会密切关注车手在到达事故地点前及通过该处时的操作，包括油门踏板、制动踏板和转向角度。
+      - 车手应通过上述操作数据或下述方法，向赛事干事证明自己遵守了规则。
+      - 在挥动单黄旗的情况下，证明合规的一种方法是，与该车手此前在相似条件下完成的圈次相比，通过该旗号区段的用时至少增加 **5%**。这并非唯一方法。
+      - 同样，在挥动双黄旗的情况下，证明已大幅减速并做好停车准备的一种方法是，与该车手此前在相似条件下完成的圈次相比，通过该旗号区段的用时至少增加 **15%**。这也并非唯一方法。
+      - 判断某圈的条件是否相似时，赛事干事会考虑轮胎配方、轮胎状况、载油量、能量部署和天气状况。
+      - 赛车在黄旗或双黄旗下失控，通常会受到调查。
+    bodyEn: |-
+      It is considered that respect of Yellow and Double Yellow flags is critical for safety and important for racing fairness, thus Appendix H, Article 2.5.5.b will be strictly enforced:
+
+      **A. Single Waved Yellow Flag:**
+
+      “Reduce your speed, do not overtake, and be prepared to change direction. There is a hazard beside or partly on the track. It must be evident that a driver has reduced speed; this means a driver is expected to have braked earlier and/or noticeably reduced speed in that sector.
+
+      **B. Double Waved Yellow Flag:**
+
+      Reduce your speed significantly, do not overtake, and be prepared to change direction or stop. There is a hazard wholly or partly blocking the track and/or marshals working on or beside the track. During free practice and qualifying, it must be evident that the driver has not attempted to set a meaningful lap time; this means the driver should abandon the lap...”
+
+      **Note:**
+
+      - The onus rests with the driver to demonstrate a sufficient reduction of speed to satisfy the rules.
+      - The extent of speed reduction considered acceptable may vary depending on the conditions and visibility of and through the incident.
+      - The requirement that a driver be prepared to stop in the case of Double Waved Yellow Flags means that the speed reduction must be significantly and noticeably greater than in the case of a Single Waved Yellow Flag.
+      - In evaluating compliance with the rules, the Stewards will pay close attention to the extent of driver input (throttle pedal, brake pedal, steering angle) prior to and through the incident location.
+      - It will be up to the driver to demonstrate to the Stewards, via the “driver input” referred to above or by the method below, that they have complied with the regulations.
+      - One method of demonstrating compliance (but not the only method) would be, in the case of a Single Waved Yellow Flag, an increase in the time taken to traverse the flag sector, of at least **5%** compared to the driver’s previous lap(s) under similar conditions.
+      - Similarly, one method of demonstrating a significant reduction of speed and preparedness to stop, (again, not the only method) would be, in the case of Double Waved Yellow Flags, an increase in the time taken to traverse the flag sector, of at least **15%** compared to the driver’s previous lap(s) under similar conditions.
+      - In considering what is a lap under ‘similar conditions’ the Stewards will take into account tyre compound, tyre condition, fuel load, energy deployment and weather conditions.
+      - Any car losing control under a yellow flag or double yellow flag will usually be investigated.
+  - id: additional-notes
+    level: 2
+    titleZh: "补充说明"
+    titleEn: "Additional Notes"
+  - id: briefing
+    level: 3
+    titleZh: "车手会议文件的适用性"
+    titleEn: "Applicability of Drivers’ Briefing Notes"
+    bodyZh: |-
+      - 各场赛事的具体执行细节将通过车手会议文件传达。内容可能包括但不限于赛道限制监控摄像头的位置、维修区出口方向（左侧或右侧）、限制车手主动拉开间距的情形，以及与驾驶标准或赛道安全相关的当地特别指示。
+      - 如需由赛事总监说明在特定赛道上应如何遵循某些驾驶要求，相关指示将通过车手会议文件传达。
+    bodyEn: |-
+      - Event-specific operational details will be communicated in the Drivers’ Briefing Notes. These may include, but are not limited to, track limits camera locations, pit exit direction (LHS/RHS), situations where creating a gap is restricted, and any local instructions relevant to driving standards or track safety.
+      - Any Race Director’s instructions that are necessary to clarify how certain driving practices are expected to be observed at the specific circuit will be communicated in the Drivers’ Briefing Notes.
+  - id: updates
+    level: 3
+    titleZh: "文档更新"
+    titleEn: "Document Evolution"
+    bodyZh: |-
+      本文件将根据各相关方的反馈及赛事运行中积累的经验持续修订，以确保内容切合实际并符合相关方的期望。
+
+      本文件的任何更新都将分发给各相关方。
+    bodyEn: |-
+      This document is intended to evolve as stakeholder feedback and operational insights are captured to ensure it remains relative and aligned to stakeholder expectations.
+
+      Any updates to the document will be distributed to each stakeholder.

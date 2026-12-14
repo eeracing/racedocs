@@ -60,6 +60,8 @@ sections:
 
 Save it as `src/data/manuals/example-car.yml`, then replace the placeholders with real content. `source.type` can be `official` or `synthetic`. Optional `revision` and `publishedAt` fields record the source version and publication date. See [`manual-schema.ts`](src/lib/manual-schema.ts) for the complete field definitions and allowed category values.
 
+Only vehicle manuals (`contentType: vehicle-manual`) require `brand` and `platform`.
+
 Content rules:
 
 1. `slug` must match the filename and contain only lowercase ASCII letters, digits, and hyphens. Section IDs follow the same format and must be unique within a manual.

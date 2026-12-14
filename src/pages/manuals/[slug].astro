@@ -51,6 +51,7 @@ export async function getStaticPaths() {
 }
 
 const { manual, sections, shareImage } = Astro.props;
+const metadata = [manual.brand, manual.vehicleClass, manual.platform].filter(Boolean);
 const hasEnglish = sections.some((section) => Boolean(section.titleEn || section.bodyEnHtml));
 
 const splitTitleSuffix = (title: string, suffix: string) => {
@@ -67,7 +68,7 @@ const titleEn = splitTitleSuffix(manual.titleEn ?? manual.titleZh, 'User Manual'
 
 <BaseLayout
   title={`${manual.titleZh} - RaceDocs`}
-  description={`${manual.brand} ${manual.vehicleClass} ${manual.platform} 双语模拟赛车手册。`}
+  description={`${manual.titleZh} ${metadata.join(' ')} 双语模拟赛车手册。`}
   hasEnglish={hasEnglish}
   image={shareImage}
 >
@@ -101,7 +102,7 @@ const titleEn = splitTitleSuffix(manual.titleEn ?? manual.titleZh, 'User Manual'
 
     <main class="manual-content" id="manual-content">
       <header class="manual-heading">
-        <p class="manual-meta">{manual.brand} - {manual.vehicleClass} - {manual.platform}</p>
+        <p class="manual-meta">{metadata.join(' - ')}</p>
         <h1>
           <span data-lang="zh">
             {titleZh.main}

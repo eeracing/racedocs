@@ -57,6 +57,8 @@ sections:
 
 将其保存为 `src/data/manuals/example-car.yml`，再按实际内容填写字段。`source.type` 可为 `official` 或 `synthetic`；来源版本和发布日期可分别填在可选的 `revision`、`publishedAt` 字段中。分类等字段的完整取值见 [`manual-schema.ts`](src/lib/manual-schema.ts)。
 
+仅车辆手册（`contentType: vehicle-manual`）必填 `brand` 和 `platform`。
+
 内容维护时注意：
 
 1. `slug` 必须与文件名一致，只能使用小写英文字母、数字和连字符。章节 `id` 也遵循此格式，且在同一本手册内不能重复。

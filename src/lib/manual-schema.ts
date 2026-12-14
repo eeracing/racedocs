@@ -32,8 +32,8 @@ export const manualSchema = z
     published: z.boolean(),
     titleZh: z.string().trim().min(1, '中文名称不能为空'),
     titleEn: optionalText,
-    contentType: z.enum(['vehicle-manual', 'setup-guide', 'reference']),
-    brand: z.string().trim().min(1, '品牌不能为空'),
+    contentType: z.enum(['vehicle-manual', 'setup-guide', 'reference', 'driving-standards']),
+    brand: z.string().trim().min(1, '品牌不能为空').optional(),
     vehicleClass: z.enum([
       'GT3',
       'GT4',
@@ -43,7 +43,7 @@ export const manualSchema = z
       'Prototype',
       'Touring',
     ]),
-    platform: z.string().trim().min(1, '模拟平台不能为空'),
+    platform: z.string().trim().min(1, '模拟平台不能为空').optional(),
     discipline: z.enum([
       'oval',
       'sports-car',
@@ -66,6 +66,18 @@ export const manualSchema = z
     sections: z.array(sectionSchema).min(1, '手册必须至少包含一个章节'),
   })
   .superRefine((manual, context) => {
+    if (manual.contentType === 'vehicle-manual') {
+      for (const field of ['brand', 'platform'] as const) {
+        if (!manual[field]) {
+          context.addIssue({
+            code: 'custom',
+            path: [field],
+            message: field === 'brand' ? '品牌不能为空' : '模拟平台不能为空',
+          });
+        }
+      }
+    }
+
     if (manual.published && !manual.cover) {
       context.addIssue({
         code: 'custom',
