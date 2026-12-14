@@ -8,9 +8,9 @@ const { hasEnglish } = Astro.props;
 
 {
   hasEnglish && (
-    <button type="button" class="language-switch language-pair" data-language-toggle aria-label="切换到英文 / Switch to English">
-      <span data-lang="zh">English</span>
-      <span data-lang="en">中文</span>
+    <button type="button" class="language-switch language-pair" data-language-toggle>
+      <span data-lang="zh" lang="en">English</span>
+      <span data-lang="en" lang="zh-CN">中文</span>
     </button>
   )
 }

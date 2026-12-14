@@ -3,14 +3,13 @@ import type { Manual } from '../lib/manual-schema';
 
 interface Props {
   sections: Manual['sections'];
-  label: string;
 }
 
-const { sections, label } = Astro.props;
+const { sections } = Astro.props;
 const titledSections = sections.filter((section) => section.titleZh || section.titleEn);
 ---
 
-<nav class="manual-toc" aria-label={label} data-manual-toc>
+<nav class="manual-toc" data-label-zh="手册目录" data-label-en="Table of contents">
   <ol>
     {
       titledSections.map((section) => (

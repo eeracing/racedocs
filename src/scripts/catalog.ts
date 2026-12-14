@@ -30,12 +30,9 @@ function catalogueAnchor() {
   }, undefined);
 }
 
-function updateInterfaceLanguage() {
+function updateSearchPlaceholder() {
   const language = activeLanguage();
   if (searchInput) searchInput.placeholder = searchInput.dataset[language === 'en' ? 'placeholderEn' : 'placeholderZh'] ?? '';
-  for (const option of document.querySelectorAll<HTMLOptionElement>('[data-label-zh]')) {
-    option.textContent = option.dataset[language === 'en' ? 'labelEn' : 'labelZh'] ?? option.textContent;
-  }
 }
 
 function updateCatalog() {
@@ -95,11 +92,11 @@ clearButton?.addEventListener('click', () => {
 bindLanguageSwitch((language) => {
   preserveViewportAnchor(catalogueAnchor(), () => {
     applyLanguage(language);
-    updateInterfaceLanguage();
+    updateSearchPlaceholder();
     updateCatalog();
   });
 });
 
 applyLanguage(activeLanguage(), false);
-updateInterfaceLanguage();
+updateSearchPlaceholder();
 restoreCatalog();

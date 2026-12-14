@@ -45,7 +45,7 @@ const manualCards = manuals.map(({ id, data }) => ({
       <p><span data-lang="zh">以中文阅读模拟赛车手册，并随时切换英文内容对照查看。</span><span data-lang="en">Read sim-racing manuals in Chinese and switch to the English content whenever you need a reference.</span></p>
     </section>
 
-    <section class="catalog-controls" aria-label="搜索与筛选 / Search and filters">
+    <section class="catalog-controls" data-label-zh="搜索与筛选" data-label-en="Search and filters">
       <label class="catalog-search">
         <span class="language-pair"><span data-lang="zh">搜索手册</span><span data-lang="en">Search manuals</span></span>
         <input type="search" name="q" placeholder="标题、品牌、组别或平台" data-placeholder-zh="标题、品牌、组别或平台" data-placeholder-en="Title, brand, class, or platform" data-catalog-search />
@@ -69,7 +69,7 @@ const manualCards = manuals.map(({ id, data }) => ({
 
     <p class="catalog-count" aria-live="polite" data-catalog-count>{manuals.length} 本手册</p>
 
-    <section class="manual-grid" aria-label="手册列表 / Manual list" data-catalog-grid>
+    <section class="manual-grid" data-label-zh="手册列表" data-label-en="Manual list" data-catalog-grid>
       {manualCards.map(({ id, data, label, cover }, index) => (
         <article
           class="manual-card"
@@ -77,7 +77,7 @@ const manualCards = manuals.map(({ id, data }) => ({
           data-search={[data.titleZh, data.titleEn, data.discipline, label.zh, label.en, ...fields.map(({ key }) => data[key])].filter(Boolean).join('|')}
           {...Object.fromEntries(filters.map(({ key }) => [`data-${key}`, data[key]]))}
         >
-          <a href={`/manuals/${id}/`} aria-label={`阅读${data.titleZh} / Read ${data.titleEn ?? data.titleZh}`}>
+          <a href={`/manuals/${id}/`} aria-labelledby={`title-${id}`}>
             {cover.format === 'svg' ? (
               <img
                 src={cover.src}
@@ -100,7 +100,7 @@ const manualCards = manuals.map(({ id, data }) => ({
               />
             )}
             <div class="manual-card-body">
-              <h2 class="language-pair"><span data-lang="zh">{data.titleZh}</span><span data-lang="en">{data.titleEn ?? data.titleZh}</span></h2>
+              <h2 id={`title-${id}`}><span data-lang="zh">{data.titleZh}</span><span data-lang="en">{data.titleEn ?? data.titleZh}</span></h2>
               <div class="manual-card-meta">
                 <div class="manual-card-tags">
                   <span class="card-type-badge">

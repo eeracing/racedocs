@@ -19,13 +19,10 @@ function setTocOpen(open: boolean, restoreFocus = true) {
   if (readerLayout) readerLayout.inert = open;
   if (siteFooter) siteFooter.inert = open;
   openTocButton.setAttribute('aria-expanded', String(open));
-  openTocButton.setAttribute(
-    'aria-label',
-    open ? '关闭目录 / Close contents' : '目录 / Table of contents',
-  );
+  openTocButton.setAttribute('aria-labelledby', open ? 'toc-close-label' : 'toc-open-label');
   root.classList.toggle('toc-panel-open', open);
   if (open) {
-    const link = tocPanel.querySelector<HTMLAnchorElement>('a.is-active') ??
+    const link = tocPanel.querySelector<HTMLAnchorElement>('a[aria-current]') ??
       tocPanel.querySelector<HTMLAnchorElement>('a[href]');
     link?.focus();
   } else if (restoreFocus) openTocButton.focus({ preventScroll: true });
@@ -64,7 +61,6 @@ function updateActiveSection(sectionId: string | undefined) {
 
   for (const link of tocLinks) {
     const isActive = link.dataset.sectionLink === sectionId;
-    link.classList.toggle('is-active', isActive);
     if (isActive) {
       link.setAttribute('aria-current', 'location');
       keepActiveTocLinkVisible(link);
@@ -260,7 +256,7 @@ document.addEventListener('keydown', (event) => {
 window.matchMedia('(max-width: 59.99rem)').addEventListener('change', (event) => {
   if (!event.matches && tocPanel && !tocPanel.hasAttribute('hidden')) {
     setTocOpen(false, false);
-    const sidebarLink = document.querySelector<HTMLElement>('.reader-sidebar .manual-toc a.is-active')
+    const sidebarLink = document.querySelector<HTMLElement>('.reader-sidebar .manual-toc a[aria-current]')
       ?? document.querySelector<HTMLElement>('.reader-sidebar .manual-toc a');
     sidebarLink?.focus({ preventScroll: true });
   }

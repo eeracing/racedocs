@@ -47,7 +47,7 @@ const titleEn = splitTitleSuffix(manual.titleEn ?? manual.titleZh, 'User Manual'
           <p data-lang="zh">{manual.titleZh}</p>
           <p data-lang="en">{manual.titleEn ?? manual.titleZh}</p>
         </div>
-        <ManualToc sections={manual.sections} label="移动端手册目录" />
+        <ManualToc sections={manual.sections} />
         <div class="toc-panel-footer">
           <a href="/about/" class="language-pair">
             <span data-lang="zh">关于本站</span>
@@ -62,7 +62,7 @@ const titleEn = splitTitleSuffix(manual.titleEn ?? manual.titleZh, 'User Manual'
     <aside class="reader-sidebar">
       <p class="toc-heading" data-lang="zh">手册目录</p>
       <p class="toc-heading" data-lang="en">Contents</p>
-      <ManualToc sections={manual.sections} label="手册目录" />
+      <ManualToc sections={manual.sections} />
     </aside>
 
     <main class="manual-content" id="manual-content">

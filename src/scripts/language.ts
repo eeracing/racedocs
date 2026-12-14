@@ -2,10 +2,6 @@ export type SiteLanguage = 'zh' | 'en';
 
 const root = document.documentElement;
 
-function languageButtons() {
-  return document.querySelectorAll<HTMLButtonElement>('[data-language-toggle]');
-}
-
 export function activeLanguage(): SiteLanguage {
   return root.dataset.language === 'en' ? 'en' : 'zh';
 }
@@ -14,11 +10,11 @@ export function applyLanguage(language: SiteLanguage, persist = true) {
   root.dataset.language = language;
   root.lang = language === 'en' ? 'en' : 'zh-CN';
 
-  for (const button of languageButtons()) {
-    button.setAttribute(
-      'aria-label',
-      language === 'en' ? '切换到中文 / Switch to Chinese' : '切换到英文 / Switch to English',
-    );
+  for (const element of document.querySelectorAll<HTMLElement>('[data-label-zh]')) {
+    const label = language === 'en' ? element.dataset.labelEn : element.dataset.labelZh;
+    if (!label) continue;
+    if (element instanceof HTMLOptionElement) element.textContent = label;
+    else element.setAttribute('aria-label', label);
   }
 
   if (!persist) return;
@@ -28,11 +24,9 @@ export function applyLanguage(language: SiteLanguage, persist = true) {
 }
 
 export function bindLanguageSwitch(onChange: (language: SiteLanguage) => void) {
-  for (const button of languageButtons()) {
-    button.addEventListener('click', () => {
-      onChange(activeLanguage() === 'en' ? 'zh' : 'en');
-    });
-  }
+  document.querySelector('[data-language-toggle]')?.addEventListener('click', () => {
+    onChange(activeLanguage() === 'en' ? 'zh' : 'en');
+  });
 }
 
 export function preserveViewportAnchor(anchor: HTMLElement | undefined, update: () => void) {
