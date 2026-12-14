@@ -84,6 +84,10 @@ function sectionHeading(section: HTMLElement): HTMLElement {
 }
 
 function sectionAtReadingLine() {
+  if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 1) {
+    return sections.findLast(section => section.querySelector('h2, h3'));
+  }
+
   const readingLine = stickyOffset() + 2;
   let start = 0;
   let end = sections.length;
