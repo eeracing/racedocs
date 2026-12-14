@@ -114,9 +114,7 @@ sections:
       To be entitled to be given room when overtaking on the INSIDE, the overtaking car must:
 
       1. Have its front axle AT LEAST ALONGSIDE THE MIRROR of the other car PRIOR TO AND AT THE APEX
-
       2. Be driven in a fully controlled manner particularly from entry to apex and not have “dived in”
-
       3. In the Stewards’ estimation, have taken a reasonable racing line and been able to complete the move whilst remaining within track limits
 
       ![Yellow car overtaking the white car on the inside in three stages](./assets/fia-touring-car-driving-standards-2026/inside.webp)
@@ -144,9 +142,7 @@ sections:
       To be entitled to be given room, including at the exit, when overtaking on the OUTSIDE, the overtaking car must:
 
       1. Have its front axle AHEAD OF THE FRONT AXLE of the other car AT THE APEX
-
       2. Be driven in a controlled manner from entry, to apex, and to exit
-
       3. Be able to make the corner within track limits
 
       ![White car overtaking the yellow car on the outside in three stages](./assets/fia-touring-car-driving-standards-2026/outside.webp)
@@ -315,6 +311,8 @@ sections:
     titleZh: "直道变线"
     titleEn: "Moving on the Straight"
     bodyZh: |-
+      ![A 车向右防守，B 车靠近右侧赛道边缘，虚影标出变线后的位置](./assets/fia-touring-car-driving-standards-2026/straight.webp)
+
       附录 L 第四章第 2 b) 条规定：
 
       “为防守位置而改变行驶方向不得超过一次。车手若先前偏离正常行车线进行防守，随后向正常行车线回归，则在接近弯道时，应在自己的赛车与赛道边缘之间至少留出一个车宽。”
@@ -324,9 +322,9 @@ sections:
       **说明**
 
       在这种情况下，综合考虑两车相对速度及在赛道上的位置，如果后车处于安全距离以外，前车为摆脱后车跟随尾流而采取的动作可能是可以接受的。
-
-      ![A 车向右防守，B 车靠近右侧赛道边缘，虚影标出变线后的位置](./assets/fia-touring-car-driving-standards-2026/straight.webp)
     bodyEn: |-
+      ![Car A moves right to defend as B approaches the track edge. Shaded cars show the later positions.](./assets/fia-touring-car-driving-standards-2026/straight.webp)
+
       Appendix L, Chapter IV, Article 2b states:
 
       “More than one change of direction to defend a position is not permitted. Any driver moving back towards the racing line, having earlier defended his position off-line, should leave at least one car width between his own car and the edge of the track on the approach to the corner.”
@@ -336,20 +334,18 @@ sections:
       **Note:**
 
       In this context, moves intended to break the slipstream of the following car when the following car is a safe distance behind, considering relative speeds and position on the track, may be acceptable.
-
-      ![Car A moves right to defend as B approaches the track edge. Shaded cars show the later positions.](./assets/fia-touring-car-driving-standards-2026/straight.webp)
   - id: braking
     level: 3
     titleZh: "制动时变线"
     titleEn: "Moving Under Braking"
     bodyZh: |-
-      防守时，一旦进入减速阶段，防守方除沿正常行车线行驶外，不得改变行驶方向。
-
       ![红色箭头标出减速后前车 A 不得为防守而改变方向的路线](./assets/fia-touring-car-driving-standards-2026/braking.webp)
-    bodyEn: |-
-      When defending, there must be no change in direction by the defending car, after the deceleration phase has commenced, except to follow the racing line.
 
+      防守时，一旦进入减速阶段，防守方除沿正常行车线行驶外，不得改变行驶方向。
+    bodyEn: |-
       ![Red arrows show changes of direction that defending car A must avoid once deceleration begins](./assets/fia-touring-car-driving-standards-2026/braking.webp)
+
+      When defending, there must be no change in direction by the defending car, after the deceleration phase has commenced, except to follow the racing line.
   - id: rejoining
     level: 3
     titleZh: "重返赛道"
@@ -391,6 +387,8 @@ sections:
     titleZh: "蓝旗"
     titleEn: "Blue Flags"
     bodyZh: |-
+      ![后车 B 追上前车 A，红色双向箭头表示赛道全宽](./assets/fia-touring-car-driving-standards-2026/blue.webp)
+
       附录 L 第四章第 2 a) 条规定：
 
       “赛车单独在赛道上行驶时可使用赛道的全部宽度。但一旦即将套圈的赛车追上来，车手就必须在首次有机会时让速度更快的车手通过。
@@ -404,9 +402,9 @@ sections:
       若未在下一段直道让后车超越，很可能会被认定为违规。以下情况几乎肯定会被认定为违规：
 
       - 赛车连续经过 8 个信号灯板或裁判站后才完成让车。
-
-      ![后车 B 追上前车 A，红色双向箭头表示赛道全宽](./assets/fia-touring-car-driving-standards-2026/blue.webp)
     bodyEn: |-
+      ![Car B catches car A. A red double-headed arrow spans the track width.](./assets/fia-touring-car-driving-standards-2026/blue.webp)
+
       Appendix L, Chapter IV, Article 2a states:
 
       “A car alone on the track may use the full width of the said track, however, as soon as it is caught by a car which is about to lap it the driver must allow the faster driver past at the first possible opportunity.
@@ -420,8 +418,6 @@ sections:
       Failure to allow the overtake on the next straight section of track will likely be considered a breach. The following situation will almost certainly be considered a breach:
 
       - If the overtake occurs after the car has passed 8 consecutive light panels or marshal posts
-
-      ![Car B catches car A. A red double-headed arrow spans the track width.](./assets/fia-touring-car-driving-standards-2026/blue.webp)
   - id: yellow-flags
     level: 3
     titleZh: "黄旗与双黄旗"

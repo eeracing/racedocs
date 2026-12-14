@@ -761,6 +761,20 @@ html[data-language="en"] .language-pair > [data-lang="en"] {
   background: var(--color-soft);
 }
 
+.manual-section:has(img.portrait) {
+  display: flow-root;
+}
+
+.manual-prose > p:first-child:has(> img.portrait:only-child) {
+  float: left;
+  width: 33%;
+  margin: 0 clamp(1rem, 3vw, 1.75rem) 0.75rem 0;
+}
+
+.manual-prose img.portrait {
+  margin: 0 auto;
+}
+
 .manual-prose blockquote {
   padding: 0.1rem 1.25rem;
   border-left: 3px solid var(--color-accent);

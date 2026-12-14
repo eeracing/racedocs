@@ -56,6 +56,7 @@ const manualImagePlugin: HastPlugin = {
           ...(title ? { title } : {}),
           ...(image.srcset ? { srcSet: image.srcset } : {}),
           ...(image.sizes ? { sizes: image.sizes } : {}),
+          ...(image.height > image.width ? { className: ['portrait'] } : {}),
           width: image.width,
           height: image.height,
           loading: image.loading,
@@ -110,6 +111,7 @@ export async function renderManualMarkdown(
 
   const safeHtml = sanitizeHtml(code, {
     allowedTags,
+    allowedClasses: { img: ['portrait'] },
     allowedAttributes: {
       a: ['href', 'title', 'target', 'rel'],
       img: [
