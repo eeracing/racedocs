@@ -1,5 +1,3 @@
-export {};
-
 import {
   activeLanguage,
   applyLanguage,
@@ -7,18 +5,17 @@ import {
   preserveViewportAnchor,
 } from './language';
 
-const normalize = (value: string) => value.toLocaleLowerCase().trim().replace(/\s+/g, ' ');
+const normalize = (value: string) => value.normalize('NFKC').toLowerCase().replace(/[\s._‐‑–—-]+/g, '');
 
 const searchInput = document.querySelector<HTMLInputElement>('[data-catalog-search]');
 const filters = Array.from(document.querySelectorAll<HTMLSelectElement>('[data-catalog-filter]'));
-const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-catalog-card]'));
+const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-catalog-card]'), card => ({
+  card,
+  search: normalize(card.dataset.search ?? ''),
+}));
 const count = document.querySelector<HTMLElement>('[data-catalog-count]');
 const empty = document.querySelector<HTMLElement>('[data-catalog-empty]');
 const clearButton = document.querySelector<HTMLButtonElement>('[data-catalog-clear]');
-
-function currentLanguage() {
-  return activeLanguage();
-}
 
 function catalogueAnchor() {
   const headerHeight = document.querySelector<HTMLElement>('.site-header')?.getBoundingClientRect().height ?? 0;
@@ -34,7 +31,7 @@ function catalogueAnchor() {
 }
 
 function updateInterfaceLanguage() {
-  const language = currentLanguage();
+  const language = activeLanguage();
   if (searchInput) searchInput.placeholder = searchInput.dataset[language === 'en' ? 'placeholderEn' : 'placeholderZh'] ?? '';
   for (const option of document.querySelectorAll<HTMLOptionElement>('[data-label-zh]')) {
     option.textContent = option.dataset[language === 'en' ? 'labelEn' : 'labelZh'] ?? option.textContent;
@@ -42,38 +39,56 @@ function updateInterfaceLanguage() {
 }
 
 function updateCatalog() {
-  const keywords = normalize(searchInput?.value ?? '').split(' ').filter(Boolean);
-  const selected = Object.fromEntries(filters.map((filter) => [filter.dataset.catalogFilter, filter.value]));
+  const keywords = (searchInput?.value ?? '').split(/\s+/).map(normalize).filter(Boolean);
+  const selected = filters.filter(filter => filter.value);
   let visibleCount = 0;
 
-  for (const card of cards) {
-    const searchable = normalize(card.dataset.search ?? '');
-    const matchesKeywords = keywords.every((keyword) => searchable.includes(keyword));
-    const matchesFilters =
-      (!selected.type || card.dataset.type === selected.type) &&
-      (!selected.brand || card.dataset.brand === selected.brand) &&
-      (!selected.class || card.dataset.class === selected.class);
-    const visible = matchesKeywords && matchesFilters;
+  for (const { card, search } of cards) {
+    const visible = keywords.every(keyword => search.includes(keyword)) &&
+      selected.every(filter => card.getAttribute(`data-${filter.name}`) === filter.value);
     card.hidden = !visible;
     if (visible) visibleCount += 1;
   }
 
   if (count) {
-    count.dataset.count = String(visibleCount);
-    count.dataset.textZh = `${visibleCount} 本手册`;
-    count.dataset.textEn = `${visibleCount} manuals`;
-    count.textContent = currentLanguage() === 'en' ? count.dataset.textEn : count.dataset.textZh;
+    count.textContent = activeLanguage() === 'en'
+      ? `${visibleCount} ${visibleCount === 1 ? 'manual' : 'manuals'}`
+      : `${visibleCount} 本手册`;
   }
   if (empty) empty.hidden = visibleCount !== 0;
 }
 
-searchInput?.addEventListener('input', updateCatalog);
-for (const filter of filters) filter.addEventListener('change', updateCatalog);
-window.addEventListener('pageshow', updateCatalog);
+function restoreCatalog() {
+  const params = new URLSearchParams(location.search);
+  if (searchInput) searchInput.value = params.get('q') ?? '';
+  for (const filter of filters) {
+    filter.value = params.get(filter.name) ?? '';
+    if (filter.selectedIndex < 0) filter.selectedIndex = 0;
+  }
+  updateCatalog();
+}
+
+function saveCatalog() {
+  const url = new URL(location.href);
+  for (const control of [searchInput, ...filters]) {
+    if (!control) continue;
+    const key = control.name;
+    if (control.value) url.searchParams.set(key, control.value);
+    else url.searchParams.delete(key);
+  }
+  history.replaceState(history.state, '', url);
+  updateCatalog();
+}
+
+searchInput?.addEventListener('input', saveCatalog);
+for (const filter of filters) filter.addEventListener('change', saveCatalog);
+window.addEventListener('pageshow', event => {
+  if (event.persisted) restoreCatalog();
+});
 clearButton?.addEventListener('click', () => {
   if (searchInput) searchInput.value = '';
   for (const filter of filters) filter.value = '';
-  updateCatalog();
+  saveCatalog();
   searchInput?.focus();
 });
 
@@ -85,6 +100,6 @@ bindLanguageSwitch((language) => {
   });
 });
 
-applyLanguage(currentLanguage(), false);
+applyLanguage(activeLanguage(), false);
 updateInterfaceLanguage();
-updateCatalog();
+restoreCatalog();

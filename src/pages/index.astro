@@ -4,28 +4,31 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { resolveManualAsset } from '../lib/manual-assets';
-import type { Manual } from '../lib/manual-schema';
+import { typeLabels } from '../lib/manual-schema';
 import { getPublishedManuals } from '../lib/manuals';
 
 const manuals = (await getPublishedManuals()).sort((a, b) =>
   a.data.titleZh.localeCompare(b.data.titleZh, 'zh-CN'),
 );
 
-const typeLabels: Record<Manual['contentType'], { zh: string; en: string; short?: string }> = {
-  'vehicle-manual': { zh: '车辆手册', en: 'Vehicle manual', short: 'Manual' },
-  'setup-guide': { zh: '设置指南', en: 'Setup guide', short: 'Setup' },
-  reference: { zh: '参数参考', en: 'Reference', short: 'Ref' },
-  'driving-standards': { zh: '驾驶标准', en: 'Driving standards' },
-};
+const fields = [
+  { key: 'contentType', zh: '内容类型', en: 'Content type' },
+  { key: 'brand', zh: '品牌', en: 'Brand' },
+  { key: 'vehicleClass', zh: '车辆组别', en: 'Vehicle class' },
+  { key: 'platform', zh: '模拟平台', en: 'Platform' },
+] as const;
 
-const unique = <T extends string>(values: T[]) => [...new Set(values)].sort((a, b) => a.localeCompare(b, 'zh-CN'));
-const contentTypes = unique(manuals.map((manual) => manual.data.contentType));
-const brands = unique(manuals.map((manual) => manual.data.brand).filter((brand) => brand !== undefined));
-const vehicleClasses = unique(manuals.map((manual) => manual.data.vehicleClass));
-const manualCards = manuals.map((manual) => ({
-  manual,
-  label: typeLabels[manual.data.contentType],
-  cover: resolveManualAsset(manual.data.cover!, manual.data.slug),
+const filters = fields.map(({ key, zh, en }) => {
+  const values = new Set(manuals.map(({ data }) => data[key]).filter(value => value !== undefined));
+  const options = Array.from(values).sort((a, b) => a.localeCompare(b, 'zh-CN'));
+  return { key, zh, en, options };
+}).filter(({ options }) => options.length > 1);
+
+const manualCards = manuals.map(({ id, data }) => ({
+  id,
+  data,
+  label: typeLabels[data.contentType],
+  cover: resolveManualAsset(data.cover!, id),
 }));
 ---
 
@@ -45,60 +48,36 @@ const manualCards = manuals.map((manual) => ({
     <section class="catalog-controls" aria-label="搜索与筛选 / Search and filters">
       <label class="catalog-search">
         <span class="language-pair"><span data-lang="zh">搜索手册</span><span data-lang="en">Search manuals</span></span>
-        <input type="search" placeholder="标题、品牌、组别或平台" data-placeholder-zh="标题、品牌、组别或平台" data-placeholder-en="Title, brand, class, or platform" data-catalog-search />
+        <input type="search" name="q" placeholder="标题、品牌、组别或平台" data-placeholder-zh="标题、品牌、组别或平台" data-placeholder-en="Title, brand, class, or platform" data-catalog-search />
       </label>
 
       <div class="catalog-filters">
-        {contentTypes.length > 1 && (
+        {filters.map(({ key, zh, en, options }) => (
           <label>
-            <span class="language-pair"><span data-lang="zh">内容类型</span><span data-lang="en">Content type</span></span>
-            <select data-catalog-filter="type">
-              <option value="" data-label-zh="全部类型" data-label-en="All types">全部类型</option>
-              {contentTypes.map((type) => <option value={type} data-label-zh={typeLabels[type].zh} data-label-en={typeLabels[type].en}>{typeLabels[type].zh}</option>)}
+            <span class="language-pair"><span data-lang="zh">{zh}</span><span data-lang="en">{en}</span></span>
+            <select name={key} data-catalog-filter>
+              <option value="" data-label-zh="全部" data-label-en="All">全部</option>
+              {options.map(value => {
+                const label = key === 'contentType' ? typeLabels[value as keyof typeof typeLabels] : undefined;
+                return <option value={value} data-label-zh={label?.zh} data-label-en={label?.en}>{label?.zh ?? value}</option>;
+              })}
             </select>
           </label>
-        )}
-        {brands.length > 1 && (
-          <label>
-            <span class="language-pair"><span data-lang="zh">品牌</span><span data-lang="en">Brand</span></span>
-            <select data-catalog-filter="brand">
-              <option value="" data-label-zh="全部品牌" data-label-en="All brands">全部品牌</option>
-              {brands.map((brand) => <option value={brand}>{brand}</option>)}
-            </select>
-          </label>
-        )}
-        {vehicleClasses.length > 1 && (
-          <label>
-            <span class="language-pair"><span data-lang="zh">车辆组别</span><span data-lang="en">Vehicle class</span></span>
-            <select data-catalog-filter="class">
-              <option value="" data-label-zh="全部组别" data-label-en="All classes">全部组别</option>
-              {vehicleClasses.map((vehicleClass) => <option value={vehicleClass}>{vehicleClass}</option>)}
-            </select>
-          </label>
-        )}
+        ))}
       </div>
     </section>
 
-    <p
-      class="catalog-count"
-      aria-live="polite"
-      data-catalog-count
-      data-count={manuals.length}
-      data-text-zh={`${manuals.length} 本手册`}
-      data-text-en={`${manuals.length} manuals`}
-    >{manuals.length} 本手册</p>
+    <p class="catalog-count" aria-live="polite" data-catalog-count>{manuals.length} 本手册</p>
 
     <section class="manual-grid" aria-label="手册列表 / Manual list" data-catalog-grid>
-      {manualCards.map(({ manual: { data }, label, cover }, index) => (
+      {manualCards.map(({ id, data, label, cover }, index) => (
         <article
           class="manual-card"
           data-catalog-card
-          data-search={[data.titleZh, data.titleEn, data.brand, data.vehicleClass, data.platform].join(' ')}
-          data-type={data.contentType}
-          data-brand={data.brand}
-          data-class={data.vehicleClass}
+          data-search={[data.titleZh, data.titleEn, data.discipline, label.zh, label.en, ...fields.map(({ key }) => data[key])].filter(Boolean).join('|')}
+          {...Object.fromEntries(filters.map(({ key }) => [`data-${key}`, data[key]]))}
         >
-          <a href={`/manuals/${data.slug}/`} aria-label={`阅读${data.titleZh} / Read ${data.titleEn ?? data.titleZh}`}>
+          <a href={`/manuals/${id}/`} aria-label={`阅读${data.titleZh} / Read ${data.titleEn ?? data.titleZh}`}>
             {cover.format === 'svg' ? (
               <img
                 src={cover.src}
@@ -126,10 +105,10 @@ const manualCards = manuals.map((manual) => ({
                 <div class="manual-card-tags">
                   <span class="card-type-badge">
                     <span data-lang="zh">{label.zh}</span>
-                    <span data-lang="en">{label.short ?? label.en}</span>
+                    <span data-lang="en">{'short' in label ? label.short : label.en}</span>
                   </span>
                   {data.brand && <span class="card-detail-badge">{data.brand}</span>}
-                  <span class="card-detail-badge">{data.vehicleClass}</span>
+                  {data.vehicleClass && <span class="card-detail-badge">{data.vehicleClass}</span>}
                   {data.platform && <span class="card-detail-badge">{data.platform}</span>}
                 </div>
               </div>

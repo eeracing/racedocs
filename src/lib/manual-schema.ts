@@ -1,7 +1,13 @@
 import { z } from 'astro/zod';
 
-const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const mediaPathPattern = /^\.\/assets\/[a-z0-9-]+\/[^/]+$/;
+export const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export const typeLabels = {
+  'vehicle-manual': { zh: '车辆手册', en: 'Vehicle manual', short: 'Manual' },
+  'setup-guide': { zh: '设置指南', en: 'Setup guide', short: 'Setup' },
+  reference: { zh: '参数参考', en: 'Reference', short: 'Ref' },
+  'driving-standards': { zh: '驾驶标准', en: 'Driving standards' },
+};
 
 const optionalText = z.preprocess(
   (value) => (value === '' || value === null ? undefined : value),
@@ -28,34 +34,15 @@ const sectionSchema = z
 
 export const manualSchema = z
   .object({
-    slug: z.string().regex(slugPattern, 'slug 只能使用小写英文、数字和连字符'),
     published: z.boolean(),
     titleZh: z.string().trim().min(1, '中文名称不能为空'),
     titleEn: optionalText,
-    contentType: z.enum(['vehicle-manual', 'setup-guide', 'reference', 'driving-standards']),
-    brand: z.string().trim().min(1, '品牌不能为空').optional(),
-    vehicleClass: z.enum([
-      'GT3',
-      'GT4',
-      'Cup',
-      'TCR',
-      'Formula',
-      'Prototype',
-      'Touring',
-    ]),
-    platform: z.string().trim().min(1, '模拟平台不能为空').optional(),
-    discipline: z.enum([
-      'oval',
-      'sports-car',
-      'formula-car',
-      'dirt-oval',
-      'legacy-car',
-      'other',
-    ]),
-    cover: z
-      .string()
-      .regex(mediaPathPattern, '封面必须位于 ./assets/{slug}/ 目录')
-      .optional(),
+    contentType: z.enum(Object.keys(typeLabels) as (keyof typeof typeLabels)[]),
+    brand: optionalText,
+    vehicleClass: optionalText,
+    platform: optionalText,
+    discipline: optionalText,
+    cover: optionalText,
     source: z.object({
       type: z.enum(['synthetic', 'official']),
       title: z.string().trim().min(1, '来源名称不能为空'),
@@ -86,16 +73,7 @@ export const manualSchema = z
       });
     }
 
-    if (manual.cover && !manual.cover.startsWith(`./assets/${manual.slug}/`)) {
-      context.addIssue({
-        code: 'custom',
-        path: ['cover'],
-        message: `手册“${manual.slug}”的封面必须位于它自己的媒体目录`,
-      });
-    }
-
     const sectionIds = new Set<string>();
-    let hasH2 = false;
 
     manual.sections.forEach((section, index) => {
       if (sectionIds.has(section.id)) {
@@ -107,9 +85,7 @@ export const manualSchema = z
       }
       sectionIds.add(section.id);
 
-      if (section.level === 2) {
-        hasH2 = true;
-      } else if (!hasH2) {
+      if (index === 0 && section.level === 3) {
         context.addIssue({
           code: 'custom',
           path: ['sections', index, 'level'],
@@ -120,11 +96,3 @@ export const manualSchema = z
   });
 
 export type Manual = z.infer<typeof manualSchema>;
-
-export function assertManualFilename(manual: Manual, entryId: string): void {
-  if (manual.slug !== entryId) {
-    throw new Error(
-      `手册“${manual.slug}”的 slug 必须与文件名“${entryId}.yml”一致`,
-    );
-  }
-}

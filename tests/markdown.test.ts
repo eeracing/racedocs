@@ -23,10 +23,7 @@ const fakeImageResolver: ManualImageResolver = async (reference) => {
 };
 
 function render(markdown: string, resolveImage = fakeImageResolver) {
-  return renderManualMarkdown(markdown, {
-    manualSlug: 'example',
-    resolveImage,
-  });
+  return renderManualMarkdown(markdown, resolveImage);
 }
 
 test('renders supported Markdown and wraps tables', async () => {

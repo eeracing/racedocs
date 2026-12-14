@@ -24,11 +24,14 @@ function setTocOpen(open: boolean, restoreFocus = true) {
     open ? '关闭目录 / Close contents' : '目录 / Table of contents',
   );
   root.classList.toggle('toc-panel-open', open);
-  if (open) tocPanel.querySelector<HTMLAnchorElement>('a[href]')?.focus({ preventScroll: true });
-  else if (restoreFocus) openTocButton.focus({ preventScroll: true });
+  if (open) {
+    const link = tocPanel.querySelector<HTMLAnchorElement>('a.is-active') ??
+      tocPanel.querySelector<HTMLAnchorElement>('a[href]');
+    link?.focus();
+  } else if (restoreFocus) openTocButton.focus({ preventScroll: true });
 }
 
-let activeSectionId = window.location.hash.slice(1) || sections[0]?.id;
+let activeSectionId: string | undefined;
 let navigationSequence = 0;
 let navigationTargetId: string | undefined;
 let navigationLockUntil = 0;
@@ -56,8 +59,7 @@ function keepActiveTocLinkVisible(link: HTMLAnchorElement) {
 }
 
 function updateActiveSection(sectionId: string | undefined) {
-  if (!sectionId) return;
-  const sectionChanged = activeSectionId !== sectionId;
+  if (!sectionId || activeSectionId === sectionId) return;
   activeSectionId = sectionId;
 
   for (const link of tocLinks) {
@@ -65,7 +67,7 @@ function updateActiveSection(sectionId: string | undefined) {
     link.classList.toggle('is-active', isActive);
     if (isActive) {
       link.setAttribute('aria-current', 'location');
-      if (sectionChanged) keepActiveTocLinkVisible(link);
+      keepActiveTocLinkVisible(link);
     }
     else link.removeAttribute('aria-current');
   }
@@ -78,29 +80,19 @@ function stickyOffset(): number {
 }
 
 function sectionHeading(section: HTMLElement): HTMLElement {
-  return section.querySelector<HTMLElement>('h2, h3') ?? section;
+  return section.querySelector<HTMLElement>(':scope > h2, :scope > h3') ?? section;
 }
 
-function sectionAtReadingLine(): HTMLElement | undefined {
+function sectionAtReadingLine() {
   const readingLine = stickyOffset() + 2;
-  let current = sections[0];
-
-  for (const section of sections) {
-    if (sectionHeading(section).getBoundingClientRect().top <= readingLine) current = section;
-    else break;
+  let start = 0;
+  let end = sections.length;
+  while (start < end) {
+    const mid = Math.floor((start + end) / 2);
+    if (sectionHeading(sections[mid]).getBoundingClientRect().top <= readingLine) start = mid + 1;
+    else end = mid;
   }
-
-  return current;
-}
-
-function sectionClosestToReadingLine(): HTMLElement | undefined {
-  const readingLine = stickyOffset();
-  return sections.reduce<HTMLElement | undefined>((closest, section) => {
-    if (!closest) return section;
-    const sectionDistance = Math.abs(sectionHeading(section).getBoundingClientRect().top - readingLine);
-    const closestDistance = Math.abs(sectionHeading(closest).getBoundingClientRect().top - readingLine);
-    return sectionDistance < closestDistance ? section : closest;
-  }, undefined);
+  return sections[Math.max(0, start - 1)];
 }
 
 function alignSection(section: HTMLElement, smooth: boolean) {
@@ -166,14 +158,11 @@ function navigateToSection(
 function setLanguage(language: SiteLanguage, preservePosition = true) {
   if (language === 'en' && root.dataset.hasEnglish !== 'true') return;
 
-  const currentSection =
-    sectionClosestToReadingLine() ?? document.getElementById(activeSectionId);
-  const currentHeading =
-    currentSection instanceof HTMLElement ? sectionHeading(currentSection) : undefined;
-  preserveViewportAnchor(preservePosition ? currentHeading : undefined, () => {
+  const section = preservePosition ? sectionAtReadingLine() : undefined;
+  preserveViewportAnchor(section && sectionHeading(section), () => {
     applyLanguage(language, preservePosition);
-    updateActiveSection(currentSection instanceof HTMLElement ? currentSection.id : undefined);
   });
+  if (section) syncActiveSectionFromScroll();
 }
 
 bindLanguageSwitch(setLanguage);

@@ -55,26 +55,5 @@ const shareImage = new URL(image, Astro.site);
   <body>
     <slot />
     <SiteFooter />
-    <script is:inline>
-      (() => {
-        const language = document.documentElement.dataset.language === 'en' ? 'en' : 'zh';
-        const suffix = language === 'en' ? 'En' : 'Zh';
-
-        for (const element of document.querySelectorAll('[data-placeholder-zh][data-placeholder-en]')) {
-          const placeholder = element.dataset[`placeholder${suffix}`];
-          if (placeholder !== undefined) element.setAttribute('placeholder', placeholder);
-        }
-
-        for (const element of document.querySelectorAll('[data-label-zh][data-label-en]')) {
-          const label = element.dataset[`label${suffix}`];
-          if (label !== undefined) element.textContent = label;
-        }
-
-        for (const element of document.querySelectorAll('[data-text-zh][data-text-en]')) {
-          const text = element.dataset[`text${suffix}`];
-          if (text !== undefined) element.textContent = text;
-        }
-      })();
-    </script>
   </body>
 </html>

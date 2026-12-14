@@ -1,58 +1,23 @@
 ---
+import { getCollection } from 'astro:content';
 import ManualToc from '../../components/ManualToc.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { createManualImageResolver, getManualShareImage } from '../../lib/manual-assets';
-import type { Manual } from '../../lib/manual-schema';
-import { getManuals, getPublishedManuals } from '../../lib/manuals';
-import { renderManualMarkdown } from '../../lib/markdown';
-
-type RenderedSection = Manual['sections'][number] & {
-  bodyZhHtml?: string;
-  bodyEnHtml?: string;
-};
-
-interface Props {
-  manual: Manual;
-  sections: RenderedSection[];
-  shareImage?: string;
-}
+import { getPublishedManuals } from '../../lib/manuals';
+import { renderSections } from '../../lib/markdown';
 
 export async function getStaticPaths() {
-  const manuals = import.meta.env.DEV ? await getManuals() : await getPublishedManuals();
-
-  return Promise.all(
-    manuals.map(async ({ data: manual }) => {
-      const resolveImage = createManualImageResolver(manual.slug);
-      const markdownOptions = { manualSlug: manual.slug, resolveImage };
-
-      return {
-        params: { slug: manual.slug },
-        props: {
-          manual,
-          shareImage: manual.cover
-            ? await getManualShareImage(manual.cover, manual.slug)
-            : undefined,
-          sections: await Promise.all(
-            manual.sections.map(async (section) => ({
-              ...section,
-              bodyZhHtml: section.bodyZh
-                ? await renderManualMarkdown(section.bodyZh, markdownOptions)
-                : undefined,
-              bodyEnHtml: section.bodyEn
-                ? await renderManualMarkdown(section.bodyEn, markdownOptions)
-                : undefined,
-            })),
-          ),
-        },
-      };
-    }),
-  );
+  const manuals = import.meta.env.DEV ? await getCollection('manuals') : await getPublishedManuals();
+  return manuals.map(({ id, data }) => ({ params: { slug: id }, props: { manual: data } }));
 }
 
-const { manual, sections, shareImage } = Astro.props;
+const { manual } = Astro.props;
+const { slug } = Astro.params;
+const sections = await renderSections(manual.sections, createManualImageResolver(slug));
+const shareImage = manual.cover && await getManualShareImage(manual.cover, slug);
 const metadata = [manual.brand, manual.vehicleClass, manual.platform].filter(Boolean);
-const hasEnglish = sections.some((section) => Boolean(section.titleEn || section.bodyEnHtml));
+const hasEnglish = sections.some((section) => Boolean(section.titleEn || section.bodyEn));
 
 const splitTitleSuffix = (title: string, suffix: string) => {
   const expectedSuffix = ` ${suffix}`;
@@ -102,7 +67,7 @@ const titleEn = splitTitleSuffix(manual.titleEn ?? manual.titleZh, 'User Manual'
 
     <main class="manual-content" id="manual-content">
       <header class="manual-heading">
-        <p class="manual-meta">{metadata.join(' - ')}</p>
+        {metadata.length > 0 && <p class="manual-meta">{metadata.join(' - ')}</p>}
         <h1>
           <span data-lang="zh">
             {titleZh.main}
@@ -127,16 +92,16 @@ const titleEn = splitTitleSuffix(manual.titleEn ?? manual.titleZh, 'User Manual'
                 </Heading>
               )}
               <div class="manual-prose" data-lang="zh">
-                {section.bodyZhHtml ? (
-                  <Fragment set:html={section.bodyZhHtml} />
-                ) : section.bodyEnHtml ? (
+                {section.bodyZh ? (
+                  <Fragment set:html={section.bodyZh} />
+                ) : section.bodyEn ? (
                   <p class="translation-missing">本节尚未翻译。</p>
                 ) : null}
               </div>
               <div class="manual-prose" data-lang="en">
-                {section.bodyEnHtml ? (
-                  <Fragment set:html={section.bodyEnHtml} />
-                ) : section.bodyZhHtml ? (
+                {section.bodyEn ? (
+                  <Fragment set:html={section.bodyEn} />
+                ) : section.bodyZh ? (
                   <p class="translation-missing">This section has not been translated yet.</p>
                 ) : null}
               </div>

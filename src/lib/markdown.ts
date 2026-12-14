@@ -4,6 +4,8 @@ import {
 } from '@astrojs/markdown-satteri';
 import sanitizeHtml from 'sanitize-html';
 
+import type { Manual } from './manual-schema';
+
 export interface RenderedManualImage {
   src: string;
   srcset?: string;
@@ -16,12 +18,8 @@ export interface RenderedManualImage {
 
 export type ManualImageResolver = (reference: string) => Promise<RenderedManualImage>;
 
-interface ManualMarkdownOptions {
-  manualSlug: string;
+interface ManualImageContext {
   resolveImage: ManualImageResolver;
-}
-
-interface ManualImageContext extends ManualMarkdownOptions {
   allowedSources: Set<string>;
 }
 
@@ -101,10 +99,10 @@ const allowedTags = [
 
 export async function renderManualMarkdown(
   markdown: string,
-  options: ManualMarkdownOptions,
+  resolveImage: ManualImageResolver,
 ): Promise<string> {
   const allowedSources = new Set<string>();
-  const imageContext: ManualImageContext = { ...options, allowedSources };
+  const imageContext: ManualImageContext = { resolveImage, allowedSources };
   const { code } = await renderer.render(markdown, {
     frontmatter: { [imageContextKey]: imageContext },
   });
@@ -153,4 +151,18 @@ export async function renderManualMarkdown(
     '</table>',
     '</table></div>',
   );
+}
+
+export function renderSections(sections: Manual['sections'], resolveImage: ManualImageResolver) {
+  return Promise.all(sections.map(async ({ bodyZh, bodyEn, ...heading }) => {
+    try {
+      return {
+        ...heading,
+        bodyZh: bodyZh && await renderManualMarkdown(bodyZh, resolveImage),
+        bodyEn: bodyEn && await renderManualMarkdown(bodyEn, resolveImage),
+      };
+    } catch (cause) {
+      throw new Error(`章节“${heading.id}”渲染失败：${cause}`, { cause });
+    }
+  }));
 }

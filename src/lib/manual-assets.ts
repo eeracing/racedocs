@@ -4,35 +4,17 @@ import type { ManualImageResolver, RenderedManualImage } from './markdown';
 
 const assetReferencePattern =
   /^\.\/assets\/([a-z0-9]+(?:-[a-z0-9]+)*)\/([a-z0-9][a-z0-9.-]*\.(?:png|jpe?g|webp|svg))$/;
-const importPathPrefix = '/src/data/manuals/';
 const bodyImageSizes = '(max-width: 60rem) 100vw, 56rem';
 
-const importedAssets = import.meta.glob<{ default: ImageMetadata }>(
+const importedAssets = import.meta.glob<ImageMetadata>(
   '/src/data/manuals/assets/**/*.{png,jpg,jpeg,webp,svg}',
-  { eager: true },
+  { eager: true, import: 'default' },
 );
-
-const assetRegistry = new Map<string, ImageMetadata>();
-
-for (const [importPath, module] of Object.entries(importedAssets)) {
-  if (!importPath.startsWith(importPathPrefix)) {
-    throw new Error(`无法识别手册资源路径“${importPath}”`);
-  }
-
-  const reference = `./${importPath.slice(importPathPrefix.length)}`;
-  if (assetRegistry.has(reference)) {
-    throw new Error(`手册资源路径“${reference}”重复`);
-  }
-  assetRegistry.set(reference, module.default);
-}
-
-const bodyImageCache = new Map<string, Promise<RenderedManualImage>>();
-const shareImageCache = new Map<string, Promise<string>>();
 
 export function resolveManualAsset(reference: string, expectedSlug: string): ImageMetadata {
   const match = assetReferencePattern.exec(reference);
   if (!match) {
-    throw new Error(`手册资源“${reference}”必须使用 ./assets/{slug}/{filename} 路径`);
+    throw new Error(`手册“${expectedSlug}”的资源“${reference}”必须使用 ./assets/{slug}/{filename} 路径`);
   }
 
   const [, assetSlug] = match;
@@ -40,7 +22,7 @@ export function resolveManualAsset(reference: string, expectedSlug: string): Ima
     throw new Error(`手册“${expectedSlug}”不能引用手册“${assetSlug}”的资源`);
   }
 
-  const asset = assetRegistry.get(reference);
+  const asset = importedAssets[`/src/data/manuals/${reference.slice(2)}`];
   if (!asset) {
     throw new Error(`手册资源“${reference}”不存在`);
   }
@@ -89,34 +71,26 @@ async function optimizeBodyImage(
 }
 
 export function createManualImageResolver(expectedSlug: string): ManualImageResolver {
+  const images = new Map<string, Promise<RenderedManualImage>>();
   return (reference) => {
-    const cacheKey = `${expectedSlug}:${reference}`;
-    let image = bodyImageCache.get(cacheKey);
+    let image = images.get(reference);
     if (!image) {
       image = optimizeBodyImage(reference, expectedSlug);
-      bodyImageCache.set(cacheKey, image);
+      images.set(reference, image);
     }
     return image;
   };
 }
 
-export function getManualShareImage(reference: string, expectedSlug: string): Promise<string> {
-  const cacheKey = `${expectedSlug}:${reference}`;
-  let image = shareImageCache.get(cacheKey);
-  if (!image) {
-    image = (async () => {
-      const asset = resolveManualAsset(reference, expectedSlug);
-      if (asset.format === 'svg') return asset.src;
+export async function getManualShareImage(reference: string, expectedSlug: string) {
+  const asset = resolveManualAsset(reference, expectedSlug);
+  if (asset.format === 'svg') return asset.src;
 
-      const optimized = await getImage({
-        src: asset,
-        width: Math.min(1200, asset.width),
-        format: 'webp',
-        quality: 'high',
-      });
-      return optimized.src;
-    })();
-    shareImageCache.set(cacheKey, image);
-  }
-  return image;
+  const image = await getImage({
+    src: asset,
+    width: Math.min(1200, asset.width),
+    format: 'webp',
+    quality: 'high',
+  });
+  return image.src;
 }
