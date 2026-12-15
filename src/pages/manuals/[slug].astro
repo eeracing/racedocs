@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 
 const { manual } = Astro.props;
 const { slug } = Astro.params;
-const shareUrl = manual.published ? new URL(`/s/${getManualShareCode(slug)}/`, Astro.site).href : undefined;
+const shareUrl = manual.published ? `https://rd.eeracing.com/s/${getManualShareCode(slug)}/` : undefined;
 const sections = await renderSections(manual.sections, createManualImageResolver(slug));
 const shareImage = manual.cover && await getManualShareImage(manual.cover, slug);
 const metadata = [manual.brand, manual.vehicleClass, manual.platform].filter(Boolean);
