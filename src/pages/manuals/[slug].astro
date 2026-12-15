@@ -4,7 +4,7 @@ import ManualToc from '../../components/ManualToc.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { createManualImageResolver, getManualShareImage } from '../../lib/manual-assets';
-import { getPublishedManuals } from '../../lib/manuals';
+import { getManualShareCode, getPublishedManuals } from '../../lib/manuals';
 import { renderSections } from '../../lib/markdown';
 
 export async function getStaticPaths() {
@@ -14,6 +14,7 @@ export async function getStaticPaths() {
 
 const { manual } = Astro.props;
 const { slug } = Astro.params;
+const shareUrl = manual.published ? new URL(`/s/${getManualShareCode(slug)}/`, Astro.site).href : undefined;
 const sections = await renderSections(manual.sections, createManualImageResolver(slug));
 const shareImage = manual.cover && await getManualShareImage(manual.cover, slug);
 const metadata = [manual.brand, manual.vehicleClass, manual.platform].filter(Boolean);
@@ -78,6 +79,27 @@ const titleEn = splitTitleSuffix(manual.titleEn ?? manual.titleZh, 'User Manual'
             {titleEn.suffix && <><br /><span class="manual-title-suffix">{titleEn.suffix}</span></>}
           </span>
         </h1>
+        {shareUrl && (
+          <>
+            <button
+              class="manual-share"
+              type="button"
+              aria-label="分享手册"
+              data-label-zh="分享手册"
+              data-label-en="Share manual"
+              data-share-url={shareUrl}
+              hidden
+            >
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m8.7 13.5 6.6 3.9m0-10.8-6.6 3.9" />
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+              </svg>
+            </button>
+            <span class="manual-share-status" role="status" data-share-status></span>
+          </>
+        )}
       </header>
 
       {

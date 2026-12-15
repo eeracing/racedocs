@@ -171,6 +171,32 @@ bindLanguageSwitch(language => {
 
 applyLanguage(activeLanguage(), false);
 
+const shareButton = document.querySelector<HTMLButtonElement>('[data-share-url]');
+const shareStatus = document.querySelector<HTMLElement>('[data-share-status]');
+const shareUrl = shareButton?.dataset.shareUrl;
+
+if (shareButton && shareStatus && shareUrl) {
+  shareButton.hidden = false;
+  shareButton.addEventListener('click', async () => {
+    shareStatus.textContent = '';
+    if (navigator.share) {
+      try {
+        await navigator.share({ url: shareUrl });
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      shareStatus.textContent = activeLanguage() === 'en' ? 'Link copied' : '链接已复制';
+    } catch {
+      const message = activeLanguage() === 'en' ? 'Copy this share link:' : '请手动复制分享链接：';
+      window.prompt(message, shareUrl);
+    }
+  });
+}
+
 window.addEventListener('scrollend', () => {
   navigationTarget = undefined;
   syncActiveSectionFromScroll();

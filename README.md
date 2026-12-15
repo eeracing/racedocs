@@ -61,7 +61,7 @@ Only vehicle manuals (`contentType: vehicle-manual`) require `brand` and `platfo
 
 Content rules:
 
-1. The filename without its extension determines the URL slug. Use lowercase ASCII letters and digits with single hyphens between words. Section IDs follow the same format and must be unique within a manual.
+1. The filename without its extension determines the URL slug and the generated share link. Use lowercase ASCII letters and digits with single hyphens between words. Section IDs follow the same format and must be unique within a manual.
 2. Each manual needs at least one section. `level` must be `2` or `3`, and a level 3 section must follow a level 2 section.
 3. `titleZh` is required for the manual; `titleEn` is optional. Each section needs a title or body in at least one language. The reader shows a notice when the other language's body is missing.
 4. Put images in `src/data/manuals/assets/{slug}/` and reference them in `cover` or Markdown as `./assets/{slug}/filename.png`. PNG, JPG, WebP, and SVG are supported. The build checks that local images referenced by published manuals exist and belong to the correct manual.

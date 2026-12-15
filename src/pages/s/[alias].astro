@@ -1,0 +1,17 @@
+---
+import { getManualShareCode, getPublishedManuals } from '../../lib/manuals';
+
+export async function getStaticPaths() {
+  const manuals = await getPublishedManuals();
+  const usedAliases = new Set<string>();
+
+  return manuals.map(({ id }) => {
+    const alias = getManualShareCode(id);
+    if (usedAliases.has(alias)) throw new Error(`手册“${id}”的短链接 /s/${alias}/ 重复`);
+    usedAliases.add(alias);
+    return { params: { alias }, props: { slug: id } };
+  });
+}
+
+return Astro.redirect(`/manuals/${Astro.props.slug}/`, 301);
+---
