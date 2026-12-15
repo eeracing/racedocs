@@ -1,7 +1,13 @@
 import { activeLanguage, applyLanguage, bindLanguageSwitch } from './language';
 
 const root = document.documentElement;
-const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-manual-section]'));
+const readerChrome = document.querySelector<HTMLElement>('.reader-chrome');
+const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-manual-section]'), section => ({
+  section,
+  heading: section.querySelector<HTMLElement>(':scope > h2, :scope > h3') ?? section,
+}));
+type Section = typeof sections[number];
+const lastTitledSection = sections.findLast(({ section, heading }) => heading !== section);
 const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-section-link]'));
 const tocPanel = document.querySelector<HTMLElement>('[data-toc-panel]');
 const openTocButton = document.querySelector<HTMLButtonElement>('[data-open-toc]');
@@ -10,7 +16,7 @@ const siteFooter = document.querySelector<HTMLElement>('.site-footer');
 
 let restoreReadingPosition: (() => void) | undefined;
 
-function setTocOpen(open: boolean, restoreFocus = true) {
+function setTocOpen(open: boolean, restorePosition = true) {
   if (!tocPanel || !openTocButton) return;
   tocPanel.hidden = !open;
   if (readerLayout) readerLayout.inert = open;
@@ -24,16 +30,15 @@ function setTocOpen(open: boolean, restoreFocus = true) {
       tocPanel.querySelector<HTMLAnchorElement>('a[href]');
     link?.focus({ preventScroll: true });
     if (link) keepActiveTocLinkVisible(link);
-  } else {
+  } else if (restorePosition) {
     restoreReadingPosition?.();
-    if (restoreFocus) openTocButton.focus({ preventScroll: true });
+    openTocButton.focus({ preventScroll: true });
   }
 }
 
-let activeSectionId: string | undefined;
+let activeSection: Section | undefined;
 let navigationSequence = 0;
-let navigationTargetId: string | undefined;
-let navigationLockUntil = 0;
+let navigationTarget: Section | undefined;
 let scrollFrame = 0;
 
 function keepActiveTocLinkVisible(link: HTMLAnchorElement) {
@@ -57,124 +62,87 @@ function keepActiveTocLinkVisible(link: HTMLAnchorElement) {
   });
 }
 
-function updateActiveSection(sectionId: string | undefined) {
-  if (!sectionId || activeSectionId === sectionId) return;
-  activeSectionId = sectionId;
+function updateActiveSection(current: Section | undefined) {
+  if (!current || activeSection === current) return;
+  activeSection = current;
 
   for (const link of tocLinks) {
-    const isActive = link.dataset.sectionLink === sectionId;
+    const isActive = link.dataset.sectionLink === current.section.id;
     if (isActive) {
       link.setAttribute('aria-current', 'location');
       keepActiveTocLinkVisible(link);
-    }
-    else link.removeAttribute('aria-current');
+    } else link.removeAttribute('aria-current');
   }
 }
 
 function stickyOffset(): number {
-  const chromeHeight =
-    document.querySelector<HTMLElement>('.reader-chrome')?.getBoundingClientRect().height ?? 0;
-  return chromeHeight + 24;
-}
-
-function sectionHeading(section: HTMLElement): HTMLElement {
-  return section.querySelector<HTMLElement>(':scope > h2, :scope > h3') ?? section;
+  return (readerChrome?.getBoundingClientRect().height ?? 0) + 24;
 }
 
 function atPageEnd() {
   return window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 1;
 }
 
-function sectionAtReadingLine() {
-  if (atPageEnd()) {
-    return sections.findLast(section => section.querySelector('h2, h3'));
-  }
-
-  const readingLine = stickyOffset() + 2;
+function sectionAtReadingLine(readingLine: number) {
   let start = 0;
   let end = sections.length;
   while (start < end) {
     const mid = Math.floor((start + end) / 2);
-    if (sectionHeading(sections[mid]).getBoundingClientRect().top <= readingLine) start = mid + 1;
+    if (sections[mid].heading.getBoundingClientRect().top <= readingLine) start = mid + 1;
     else end = mid;
   }
   return sections[Math.max(0, start - 1)];
 }
 
-function alignSection(section: HTMLElement, smooth: boolean) {
-  const heading = sectionHeading(section);
-  const documentTop = heading.getBoundingClientRect().top + window.scrollY;
-  const top = documentTop - stickyOffset();
-  if (smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    window.scrollTo({ top, behavior: 'smooth' });
-    return;
-  }
-
-  const previousScrollBehavior = root.style.scrollBehavior;
-  root.style.scrollBehavior = 'auto';
-  window.scrollTo({ top, behavior: 'auto' });
-  root.style.scrollBehavior = previousScrollBehavior;
-}
-
 function cancelNavigation() {
-  if (!navigationTargetId && Date.now() >= navigationLockUntil) return;
-
-  navigationSequence += 1;
-  navigationTargetId = undefined;
-  navigationLockUntil = 0;
-
-  const previousScrollBehavior = root.style.scrollBehavior;
-  root.style.scrollBehavior = 'auto';
-  window.scrollTo({ top: window.scrollY, behavior: 'auto' });
-  root.style.scrollBehavior = previousScrollBehavior;
+  if (!navigationTarget) return;
+  navigationTarget = undefined;
+  window.scrollTo({ top: window.scrollY, behavior: 'instant' });
   syncActiveSectionFromScroll();
 }
 
 function syncActiveSectionFromScroll() {
-  if (tocPanel?.hidden === false || Date.now() < navigationLockUntil) return;
-  updateActiveSection(sectionAtReadingLine()?.id);
+  if (tocPanel?.hidden === false || navigationTarget) return;
+  if (atPageEnd()) {
+    // 多个短章节可能共用同一个页末位置，保留主动选中的可见章节。
+    if (activeSection && activeSection.heading.getBoundingClientRect().top >= stickyOffset() - 1) return;
+    updateActiveSection(lastTitledSection);
+    return;
+  }
+  updateActiveSection(sectionAtReadingLine(stickyOffset() + 2));
 }
 
-function navigateToSection(
-  sectionId: string,
-  { smooth = true, updateHash = true } = {},
-) {
-  const section = document.getElementById(sectionId);
-  if (!(section instanceof HTMLElement)) return;
-
-  const duration = 1600;
-  const sequence = ++navigationSequence;
-  navigationTargetId = sectionId;
-  navigationLockUntil = Date.now() + duration;
-  updateActiveSection(sectionId);
-
-  if (updateHash && window.location.hash !== `#${sectionId}`) {
-    history.pushState(null, '', `#${sectionId}`);
+function navigateToSection(target: Section, smooth: boolean) {
+  const wasMenuOpen = tocPanel?.hidden === false;
+  if (wasMenuOpen) setTocOpen(false, false);
+  navigationSequence++;
+  updateActiveSection(target);
+  const top = target.heading.getBoundingClientRect().top + window.scrollY - stickyOffset();
+  const animate = smooth && 'onscrollend' in window &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    Math.abs(Math.min(top, root.scrollHeight - window.innerHeight) - window.scrollY) > 1;
+  navigationTarget = animate ? target : undefined;
+  window.scrollTo({ top, behavior: animate ? 'smooth' : 'instant' });
+  if (wasMenuOpen) {
+    target.heading.tabIndex = -1;
+    target.heading.focus({ preventScroll: true });
   }
-
-  alignSection(section, smooth);
-
-  window.setTimeout(() => {
-    if (sequence !== navigationSequence) return;
-    navigationTargetId = undefined;
-    navigationLockUntil = 0;
-    syncActiveSectionFromScroll();
-  }, duration);
 }
 
 function captureReadingPosition() {
   if (window.scrollY <= 1) return;
   if (atPageEnd()) return () => window.scrollTo({ top: root.scrollHeight, behavior: 'instant' });
 
-  const section = sectionAtReadingLine();
-  if (!section) return;
+  const line = stickyOffset() + 2;
+  const current = sectionAtReadingLine(line);
+  if (!current) return;
+  const { section, heading } = current;
   const [zh, en] = section.querySelectorAll('.manual-prose');
   const prose = () => activeLanguage() === 'en' ? en : zh;
   const blocks = Array.from(prose().children);
-  const line = stickyOffset() + 2;
   const index = blocks.findLastIndex(block => block.getBoundingClientRect().top <= line);
   const anchor = () => {
-    if (index < 0) return sectionHeading(section).getBoundingClientRect();
+    if (index < 0) return heading.getBoundingClientRect();
     // 部分译文拆分了段落，块数不同时按整节进度定位。
     const block = zh.childElementCount === en.childElementCount ? prose().children[index] : section;
     return block.getBoundingClientRect();
@@ -190,6 +158,11 @@ function captureReadingPosition() {
 }
 
 bindLanguageSwitch(language => {
+  if (navigationTarget) {
+    applyLanguage(language);
+    navigateToSection(navigationTarget, false);
+    return;
+  }
   if (tocPanel?.hidden) restoreReadingPosition = captureReadingPosition();
   applyLanguage(language);
   restoreReadingPosition?.();
@@ -199,6 +172,8 @@ bindLanguageSwitch(language => {
 applyLanguage(activeLanguage(), false);
 
 window.addEventListener('scrollend', () => {
+  navigationTarget = undefined;
+  syncActiveSectionFromScroll();
   if (tocPanel?.hidden) restoreReadingPosition = captureReadingPosition();
 });
 
@@ -217,19 +192,12 @@ window.addEventListener('resize', () => {
 
 for (const link of tocLinks) {
   link.addEventListener('click', (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = sections.find(({ section }) => section.id === link.dataset.sectionLink);
+    if (!target) return;
     event.preventDefault();
-    const wasMenuOpen = tocPanel !== null && !tocPanel.hasAttribute('hidden');
-    if (wasMenuOpen) setTocOpen(false, false);
-    const sectionId = link.dataset.sectionLink;
-    if (sectionId) {
-      navigateToSection(sectionId);
-      const section = document.getElementById(sectionId);
-      if (wasMenuOpen && section instanceof HTMLElement) {
-        const heading = sectionHeading(section);
-        heading.tabIndex = -1;
-        heading.focus({ preventScroll: true });
-      }
-    }
+    if (window.location.hash !== link.hash) history.pushState(null, '', link.hash);
+    navigateToSection(target, true);
   });
 }
 
@@ -246,7 +214,7 @@ window.addEventListener(
 );
 
 window.addEventListener('wheel', cancelNavigation, { passive: true });
-window.addEventListener('touchstart', cancelNavigation, { passive: true });
+window.addEventListener('touchmove', cancelNavigation, { passive: true });
 window.addEventListener('keydown', (event) => {
   if (
     ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)
@@ -255,18 +223,25 @@ window.addEventListener('keydown', (event) => {
   }
 });
 
-window.addEventListener('hashchange', () => {
+function navigateToHash() {
   const sectionId = window.location.hash.slice(1);
-  if (sectionId) navigateToSection(sectionId, { smooth: false, updateHash: false });
-});
+  const target = sections.find(({ section }) => section.id === sectionId);
+  if (target) navigateToSection(target, false);
+  else {
+    if (tocPanel?.hidden === false) setTocOpen(false, false);
+    navigationTarget = undefined;
+    syncActiveSectionFromScroll();
+  }
+}
 
-const initialSectionId = window.location.hash.slice(1);
-if (initialSectionId) {
+window.addEventListener('hashchange', navigateToHash);
+
+if (window.location.hash) {
   // 等浏览器恢复刷新前的滚动位置后，再应用链接中的章节。
   window.addEventListener('pageshow', event => {
     if (event.persisted) return;
     requestAnimationFrame(() => {
-      if (navigationSequence === 0) navigateToSection(initialSectionId, { smooth: false, updateHash: false });
+      if (navigationSequence === 0) navigateToHash();
     });
   }, { once: true });
 } else {
@@ -303,7 +278,7 @@ document.addEventListener('keydown', (event) => {
 
 window.matchMedia('(max-width: 59.99rem)').addEventListener('change', (event) => {
   if (!event.matches && tocPanel && !tocPanel.hasAttribute('hidden')) {
-    setTocOpen(false, false);
+    setTocOpen(false);
     const sidebarLink = document.querySelector<HTMLElement>('.reader-sidebar .manual-toc a[aria-current]')
       ?? document.querySelector<HTMLElement>('.reader-sidebar .manual-toc a');
     sidebarLink?.focus({ preventScroll: true });
