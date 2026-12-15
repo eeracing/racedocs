@@ -1,6 +1,6 @@
 :root {
   --font-body: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-display: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --header-height: 4.5rem;
   --color-ink: #202126;
   --color-copy: #41464d;
   --color-muted: #626a72;
@@ -26,7 +26,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: calc(var(--header-height) + 25px);
   scrollbar-gutter: stable;
 }
 
@@ -94,7 +94,6 @@ html[data-language="en"] .language-pair > [data-lang="en"] {
 
 .about-intro h1 {
   margin: 0;
-  font-family: var(--font-display);
   font-size: clamp(2.5rem, 7vw, 4.5rem);
   line-height: 1.05;
   letter-spacing: -0.04em;
@@ -115,7 +114,6 @@ html[data-language="en"] .language-pair > [data-lang="en"] {
 
 .about-section h2 {
   margin: 0 0 0.75rem;
-  font-family: var(--font-display);
   font-size: 1.35rem;
   line-height: 1.25;
 }
@@ -148,7 +146,6 @@ html[data-language="en"] .language-pair > [data-lang="en"] {
 
 .catalog-intro h1 {
   margin: 0;
-  font-family: var(--font-display);
   font-size: clamp(2.5rem, 6.5vw, 4.7rem);
   font-weight: 800;
   line-height: 1.12;
@@ -298,7 +295,6 @@ html[data-language="en"] .language-pair > [data-lang="en"] {
 
 .manual-card h2 {
   margin: 0;
-  font-family: var(--font-display);
   font-size: 1.35rem;
   line-height: 1.25;
   overflow-wrap: anywhere;
@@ -351,7 +347,6 @@ html[data-language="en"] .language-pair > [data-lang="en"] {
 
 .not-found h1 {
   margin: 0.75rem 0;
-  font-family: var(--font-display);
   font-size: clamp(2.5rem, 8vw, 5rem);
 }
 
@@ -394,7 +389,7 @@ html[data-language="en"] .language-pair > [data-lang="en"] {
   display: flex;
   width: 100%;
   max-width: 92rem;
-  min-height: 4.5rem;
+  min-height: var(--header-height);
   align-items: center;
   gap: clamp(0.85rem, 2vw, 1.5rem);
   margin-inline: auto;
@@ -418,7 +413,6 @@ html[data-language="en"] .language-pair > [data-lang="en"] {
 }
 
 .brand-name {
-  font-family: var(--font-display);
   font-size: 1.12rem;
   font-weight: 800;
   letter-spacing: -0.025em;
@@ -690,7 +684,6 @@ html[data-language="en"] .language-pair > [data-lang="en"] {
 
 .manual-heading h1 {
   margin: 0;
-  font-family: var(--font-display);
   font-size: clamp(2.2rem, 5vw, 3.5rem);
   line-height: 1.05;
   letter-spacing: -0.035em;
@@ -701,7 +694,8 @@ html[data-language="en"] .language-pair > [data-lang="en"] {
 }
 
 .manual-section {
-  scroll-margin-top: 5rem;
+  /* 抵消章节内边距，让浏览器锚点与目录跳转对齐。 */
+  scroll-margin-top: -2.25rem;
   padding-top: 2.25rem;
 }
 
@@ -709,7 +703,6 @@ html[data-language="en"] .language-pair > [data-lang="en"] {
 .manual-section h3 {
   padding-bottom: 0.35rem;
   border-bottom: 1px solid var(--color-line);
-  font-family: var(--font-display);
   line-height: 1.2;
 }
 
@@ -791,14 +784,10 @@ html[data-language="en"] .language-pair > [data-lang="en"] {
 .manual-card:has(> a:focus-visible),
 .about-project-link:focus-visible,
 .not-found a:focus-visible,
+.site-footer a:focus-visible,
 .catalog-controls input:focus-visible,
 .catalog-controls select:focus-visible,
 button:focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 3px;
-}
-
-.site-footer a:focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
 }
@@ -826,8 +815,6 @@ button:focus-visible {
 
 .table-scroll table {
   width: 100%;
-  min-width: 0;
-  table-layout: auto;
   border-collapse: collapse;
   background: var(--color-surface);
 }
@@ -838,9 +825,6 @@ button:focus-visible {
   border-bottom: 1px solid var(--color-line);
   text-align: left;
   vertical-align: top;
-  white-space: normal;
-  overflow-wrap: break-word;
-  word-break: normal;
   font-size: 0.92rem;
   line-height: 1.5;
 }
@@ -851,6 +835,10 @@ button:focus-visible {
 }
 
 @media (max-width: 39.99rem) {
+  .table-scroll th:first-child:nth-last-child(2) {
+    min-width: 6em;
+  }
+
   .table-scroll th,
   .table-scroll td {
     padding: 0.55rem 0.5rem;
@@ -873,14 +861,15 @@ button:focus-visible {
 @media (max-width: 59.99rem) {
   html.toc-panel-open {
     overflow: hidden;
+    overflow-anchor: none;
   }
 
   .catalog-controls {
     grid-template-columns: 1fr;
   }
 
-  .site-header__inner {
-    min-height: 4rem;
+  :root {
+    --header-height: 4rem;
   }
 
   .reader-chrome .header-about {
@@ -977,12 +966,9 @@ button:focus-visible {
   }
 
   .toc-panel:not([hidden]) {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
+    position: fixed;
+    inset: calc(var(--header-height) + 1px) 0 0;
     display: block;
-    height: calc(100dvh - 4rem - 1px);
     background: var(--color-canvas);
     animation: mobile-menu-in 200ms ease-out both;
   }
