@@ -13,5 +13,29 @@ export async function getStaticPaths() {
   });
 }
 
-return Astro.redirect(`/manuals/${Astro.props.slug}/`, 301);
+const destination = `/manuals/${Astro.props.slug}/`;
 ---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RaceDocs</title>
+    <meta http-equiv="refresh" content={`0;url=${destination}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(destination, Astro.site)} />
+    <style is:inline>
+      a:not(:focus) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    </style>
+  </head>
+  <body>
+    <a href={destination}>打开手册</a>
+  </body>
+</html>
